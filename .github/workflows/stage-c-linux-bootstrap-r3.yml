@@ -1,0 +1,113 @@
+# INERT bootstrap + unchanged observation draft; separate owner authorization required.
+# Only pinned acquisition/private-daemon image pulls and read-only readiness.
+# No acceptance, claims, application/database containers, SQL or deployment.
+name: BELT R3 Linux prerequisite readiness
+on:
+  workflow_dispatch:
+    inputs:
+      approved_integration_sha256:
+        description: Independently reviewed R3 integration package SHA-256
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: belt-stage-c-linux-staging
+  cancel-in-progress: false
+jobs:
+  staging:
+    if: github.repository == 'appmeshach/myapp-backend' && github.ref == 'refs/heads/development/stage-c-linux'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+        working-directory: movement-app
+    env:
+      APPROVED_INTEGRATION_SHA256: ${{ inputs.approved_integration_sha256 }}
+      APPROVED_BOOTSTRAP_SHA256: 6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18
+      RECIPIENT_PUBLIC_PEM: ${{ vars.BELT_STAGE_C_RECIPIENT_PUBLIC_PEM }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify externally approved bootstrap bytes before any acquired executable
+        run: |
+          set -euo pipefail
+          trap 'echo "BELT_LINUX_BOOTSTRAP=HOLD check=external_package pricing_certified=no"; exit 2' ERR
+          [[ "$APPROVED_INTEGRATION_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          integration_sha="$APPROVED_INTEGRATION_SHA256"
+          # Verify the complete reviewed source chain before acquisition.
+          verify_package() {
+            printf '%s  %s\n' "$1" "$2" | /usr/bin/sha256sum --check --status || return 2
+            /usr/bin/jq -er '.files[] | "\(.sha256)  \(.path)"' "$2" | /usr/bin/sha256sum --check --status || return 2
+          }
+          r3_sha=6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18
+          r2_integration_sha=487adc8c3dfb8748b2852db68c8e636c1bf8401fd4b371c26f6be57448c47f6e
+          diagnostic_sha=96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec
+          original_sha=1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201
+          verify_package "$integration_sha" development/stage-c-linux-r3-integration-package.json
+          verify_package "$r3_sha" development/stage-c-linux-ip-fix-package.json
+          verify_package "$r2_integration_sha" development/stage-c-linux-r2-integration-package.json
+          verify_package "$diagnostic_sha" development/stage-c-linux-hold-diagnostic-package.json
+          verify_package "$original_sha" development/stage-c-linux-bootstrap-package.json
+          /usr/bin/cmp -s development/stage-c-linux-bootstrap-r3.workflow.yml.review ../.github/workflows/stage-c-linux-bootstrap-r3.yml
+      - name: Acquire pins in isolation; then run unchanged read-only observer
+        id: readiness
+        continue-on-error: true
+        run: |
+          /usr/bin/env -u NODE_OPTIONS -u NODE_PATH -u NODE_EXTRA_CA_CERTS -u SSL_CERT_FILE -u SSL_CERT_DIR \
+            /usr/bin/bash development/stage-c-linux-bootstrap-r3.sh "$APPROVED_INTEGRATION_SHA256"
+      - name: Upload exact encrypted readiness packet
+        id: sealed
+        if: always() && steps.readiness.outputs.bootstrap_ready == 'true'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: belt-stage-c-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/belt-stage-c-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/evidence/belt-stage-c-staging-${{ github.run_id }}-${{ github.run_attempt }}/evidence.sealed.json
+            ${{ runner.temp }}/belt-stage-c-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/evidence/belt-stage-c-staging-${{ github.run_id }}-${{ github.run_attempt }}/integrity.json
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: false
+          include-hidden-files: false
+          compression-level: 0
+      - name: Download exact acknowledged readiness packet
+        id: downloaded
+        if: always() && steps.sealed.outcome == 'success' && steps.sealed.outputs.artifact-id != ''
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with:
+          artifact-ids: ${{ steps.sealed.outputs.artifact-id }}
+          path: ${{ runner.temp }}/belt-stage-c-bootstrap-download-${{ github.run_id }}-${{ github.run_attempt }}
+          digest-mismatch: error
+      - name: Confirm encrypted readiness exact readback
+        id: confirmed
+        if: always() && steps.downloaded.outcome == 'success'
+        env:
+          UPLOAD_OUTCOME: ${{ steps.sealed.outcome }}
+          ARTIFACT_ID: ${{ steps.sealed.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.sealed.outputs.artifact-digest }}
+          EXPECTED_METADATA_SHA256: ${{ steps.readiness.outputs.bootstrap_metadata_sha256 }}
+        run: |
+          set -euo pipefail
+          trap 'echo "BELT_LINUX_BOOTSTRAP=HOLD check=encrypted_readback pricing_certified=no"; exit 2' ERR
+          node="$RUNNER_TEMP/belt-stage-c-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/node/node-v24.13.1-linux-x64/bin/node"
+          test -f "$node" && test ! -L "$node"
+          test "$(/usr/bin/realpath "$node")" = "$node"
+          printf '%s  %s\n' d95de52ccb76fb2c5775bf176f29f3025e4b19352c092aad51ce5d930717359f "$node" | /usr/bin/sha256sum --check --status
+          /usr/bin/env -u NODE_OPTIONS -u NODE_PATH -u NODE_EXTRA_CA_CERTS -u SSL_CERT_FILE -u SSL_CERT_DIR \
+            "$node" development/stage-c-linux-bootstrap-r3.cjs confirm "$APPROVED_BOOTSTRAP_SHA256"
+      - name: Final readiness result only
+        if: always()
+        env:
+          BOOTSTRAP_EXIT_CODE: ${{ steps.readiness.outputs.bootstrap_exit_code }}
+          CONFIRM_OUTCOME: ${{ steps.confirmed.outcome }}
+        run: |
+          if [ "$BOOTSTRAP_EXIT_CODE" = '0' ] && [ "$CONFIRM_OUTCOME" = 'success' ]; then
+            echo 'BELT_LINUX_STAGING=PASS scope=prerequisite_readiness_only pricing_certified=no runtime_granted=no'
+          else
+            echo 'BELT_LINUX_STAGING=HOLD scope=prerequisite_readiness_only pricing_certified=no runtime_granted=no no_retry=yes'
+            exit 2
+          fi

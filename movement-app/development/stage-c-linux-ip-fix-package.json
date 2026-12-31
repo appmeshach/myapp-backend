@@ -1,0 +1,61 @@
+{
+  "schema": "BELT_LINUX_IP_FIX_V1",
+  "preparationOnly": true,
+  "runtimeAuthorized": false,
+  "publicationAuthorized": false,
+  "approvedR2DiagnosticSha256": "96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec",
+  "observedHold": {
+    "runId": "53026393821",
+    "attempt": 1,
+    "artifactId": "18355520399",
+    "assertion": "host_utility_no_symlink",
+    "utility": "/usr/sbin/ip",
+    "type": "symlink",
+    "uid": 0,
+    "mode": "0777",
+    "settlement": "confirmed",
+    "ownerLocalDecryption": "PASS_owner_reported",
+    "liveLinkTargetRecorded": false
+  },
+  "packageEvidence": {
+    "architecture": "amd64",
+    "distribution": "Ubuntu 24.04 Noble",
+    "literalIpLink": "/bin/ip",
+    "literalBinLink": "usr/bin",
+    "canonicalExecutable": "/usr/bin/ip",
+    "iproute2": [
+      {
+        "version": "6.1.0-1ubuntu6",
+        "archiveSha256": "d63efc1b10db5c12c9b544bebbac894d6f0bd5d65bf2fc6acd4fdacb459efa6c",
+        "executableSha256": "5edd8d90a46b646a80f92c6a5337f69a05720b054cd371969da4aa8be699a854"
+      },
+      {
+        "version": "6.1.0-1ubuntu6.4",
+        "archiveSha256": "f6c91ec6dba02f8965c88f901205c7db72bc8bf38ef1fdfaaee51030dfa145ea",
+        "executableSha256": "ea200fcc3a7bf723a8e0e2a21ceb3805324812fef36f6ba0552362a9a9e65f92"
+      }
+    ],
+    "baseFiles": {
+      "version": "13ubuntu10",
+      "archiveSha256": "cd06729c776397bb74779773f4dece372a1a3f795e5992804022bffab0278ffb"
+    }
+  },
+  "files": [
+    {
+      "path": "development/stage-c-noble-ip-utility.cjs",
+      "bytes": 5474,
+      "sha256": "9721403bce40658e7777386ba109436f385fbd44ab794b5a438afb52f267ccb4"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-r3.cjs",
+      "bytes": 29313,
+      "sha256": "296a6f738d7032ca45c1158f7ac9abdbe95bc4d8792c450e142e875a0c598035"
+    },
+    {
+      "path": "development/stage-c-linux-ip-fix.test.cjs",
+      "bytes": 8234,
+      "sha256": "71d8207786208f06836f90b8cf8c5c2c48a85a8b927bf0d9d42b6c1a07cb3882"
+    }
+  ],
+  "scope": "Only the exact Noble ip alias with reviewed package bytes. The R3 bootstrap delegates the complete original source chain to R2. Existing workflow and launcher still point to R2. Separate review and approval are required for any publishing or runtime binding."
+}

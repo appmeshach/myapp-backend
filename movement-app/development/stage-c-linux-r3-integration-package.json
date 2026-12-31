@@ -1,0 +1,47 @@
+{
+  "schema": "BELT_LINUX_R3_INTEGRATION_V1",
+  "preparationOnly": true,
+  "publicationAuthorized": false,
+  "runtimeAuthorized": false,
+  "parents": [
+    {
+      "path": "development/stage-c-linux-ip-fix-package.json",
+      "sha256": "6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18"
+    },
+    {
+      "path": "development/stage-c-linux-r2-integration-package.json",
+      "sha256": "487adc8c3dfb8748b2852db68c8e636c1bf8401fd4b371c26f6be57448c47f6e"
+    },
+    {
+      "path": "development/stage-c-linux-hold-diagnostic-package.json",
+      "sha256": "96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-package.json",
+      "sha256": "1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201"
+    }
+  ],
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r3.sh",
+      "sha256": "f6836b72f95bc7a1ba93f91c4e094227d3187fc9748b7e1e08fa1e07aaf03d66",
+      "bytes": 6052
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-r3.workflow.yml.review",
+      "sha256": "bdd763e33566189e54501bca8f6468c5055e248ca1f7e15d394d87b58f38bb80",
+      "bytes": 6442
+    },
+    {
+      "path": "development/stage-c-linux-r3-integration.test.cjs",
+      "sha256": "78df9493a7414f736fa1ecabffbae6cad7912074d16a3f149bc5bd23b3a0b0c7",
+      "bytes": 10818
+    }
+  ],
+  "entry": "development/stage-c-linux-bootstrap-r3.sh",
+  "workflowSource": "development/stage-c-linux-bootstrap-r3.workflow.yml.review",
+  "workflowDestination": ".github/workflows/stage-c-linux-bootstrap-r3.yml",
+  "input": "approved_integration_sha256",
+  "evidencePackageSha256": "6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18",
+  "scope": "Prerequisite readiness and encrypted evidence only. The externally supplied integration digest binds the new launcher, workflow and tests. The R3 ip-fix digest binds session, acquisition and encrypted evidence confirmation."
+}
