@@ -1,0 +1,105 @@
+{
+  "schema": "BELT_STAGE_C_LINUX_PREREQUISITES_V1",
+  "approvedAdapterSha256": "1b12d4580ba3053a9b7813c84070423e17f3748c4c3c08873193ebd35280edbe",
+  "runtimeReady": false,
+  "observations": "Official public archives were downloaded and checksum-verified; ELF members were streamed through the existing Windows archiver for hashing, never executed or installed. Registry index, selected linux/amd64 manifest and config bytes were fetched anonymously over HTTPS, digest-verified, without layer pulls or Docker execution. This is not installed-runner admission or runtime evidence.",
+  "tools": {
+    "node": {
+      "version": "24.13.1",
+      "origin": "https://nodejs.org/dist/v24.13.1/",
+      "checksumUrl": "https://nodejs.org/dist/v24.13.1/SHASUMS256.txt",
+      "archive": "node-v24.13.1-linux-x64.tar.gz",
+      "archiveSha256": "7ad28fb172a9ab0593f86c1a39e5c268d0d8fc3d6cb0167f455b5655a7a6e2fd",
+      "approvedXzArchiveSha256": "30215f90ea3cd04dfbc06e762c021393fa173a1d392974298bbc871a8e461089",
+      "xzObservation": "Archive checksum verified. Windows tar lacks xz support; executable member was hashed from the official checksum-verified tar.gz equivalent, not the xz member.",
+      "member": "node-v24.13.1-linux-x64/bin/node",
+      "sha256": "d95de52ccb76fb2c5775bf176f29f3025e4b19352c092aad51ce5d930717359f",
+      "bytes": 122523096,
+      "format": "linux/amd64 ELF64"
+    },
+    "deno": {
+      "version": "2.1.4",
+      "origin": "https://github.com/denoland/deno/releases/download/v2.1.4/",
+      "checksumUrl": "https://github.com/denoland/deno/releases/download/v2.1.4/deno-x86_64-unknown-linux-gnu.zip.sha256sum",
+      "archive": "deno-x86_64-unknown-linux-gnu.zip",
+      "archiveSha256": "54a81939cccb2af114c4d0a68a554cf4a04b1f08728e70f663f83781de19d785",
+      "member": "deno",
+      "sha256": "10af0f31dc48bfea949e83daa042c03a9a84f7c52056d20597cac7ad005ab6aa",
+      "bytes": 144904312,
+      "format": "linux/amd64 ELF64"
+    },
+    "docker": {
+      "version": "29.10.2",
+      "origin": "https://download.docker.com/linux/static/stable/x86_64/",
+      "checksumUrl": "https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz.sha256",
+      "archive": "docker-29.10.2.tgz",
+      "archiveSha256": "6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9",
+      "endpoint": "unix:///var/run/docker.sock",
+      "members": [
+        { "member": "docker/docker", "sha256": "ba6d228b6ef3e1d9e2c57c489d499c8679a32079578cf411a1da70c100d38968", "bytes": 34649073 },
+        { "member": "docker/dockerd", "sha256": "3e33385cb4709f2c4aae5e7b200c76199ed011667a7022b36afcd89f9f3c9562", "bytes": 102000192 },
+        { "member": "docker/containerd", "sha256": "3bf7fd6ee70c9c9e8ee62c7c7cdf2ccfff76178b29c70c36bd8ac71ceece838d", "bytes": 39596192 },
+        { "member": "docker/ctr", "sha256": "f3a46043f5566385f3bc204a56ec80cdb8c12409bfe588c3aeade8cb0f190260", "bytes": 23646368 },
+        { "member": "docker/runc", "sha256": "dcf4e78143eef5f4d68bcdea5ac0e34002d2469a2c952936ead0e5cade541f37", "bytes": 15091472 },
+        { "member": "docker/containerd-shim-runc-v2", "sha256": "f2d80f1cd67701f7050f726d9b7b5fe6b7c52f654f24ed1087c87627c25a152b", "bytes": 8487072 },
+        { "member": "docker/docker-init", "sha256": "292e0f7e295413c8e42cdc4aaab3759e2759ccc8ebfc14772e66ba73f26460d6", "bytes": 743016 },
+        { "member": "docker/docker-proxy", "sha256": "ff54dcda6a0ed0a305be2596ae4e5b9f23ac463f97a6fd3e3a8641a5b31252d3", "bytes": 2796392 }
+      ],
+      "format": "linux/amd64 ELF64",
+      "installedDaemonVerified": false
+    }
+  },
+  "dependencies": {
+    "npm": {
+      "lockSha256": "9cd9a863674661b9759758e98abde66e10a0fc013680dfd30a6b72d2f95254fb",
+      "packages": 655,
+      "integrityIndexSha256": "456b87461216e3a7be9666b69083c646ded759c7f0fa3e3d1de7737357421f15"
+    },
+    "denoLock": {
+      "path": "supabase/release-candidates/pricing-policy-v04/stage-c-local-acceptance-driver-wrapper-r4/deno.lock",
+      "sha256": "ad9782ad2f365a6b9bdf140a9f91e272718ebddf787a638faf767d8dbe734cd7"
+    },
+    "lockedVendor": {
+      "files": 108,
+      "vendorManifestSha256": "caf4eb5662cc978b530c88713b6d529c9a8dcb81e70b3896480e244640624a97",
+      "importsSha256": "75829d3a9194c3111044edfb25c585e96d1f6e1b96adced836cb0329654cae5f",
+      "algorithm": "Existing exportLockedCache(cache,null,lock); sort files by exact path with ASCII lexical comparator; SHA256 UTF8 JSON.stringify(sorted {path,sha256} records). Imports SHA uses the production export's JSON.stringify(imports). No cache writes or resolver execution."
+    },
+    "portablePublicDenoCache": {
+      "files": 115,
+      "treeSha256": "ac114b2b672f3da883722ee60e4da9ab4fcc867af5fe37b52e72c8f4072d3ba6",
+      "manifestSha256": "32f29c95a8907c1f2f3509379ac9dbf6315c35f860527fab48da8e1438b317b9",
+      "recipe": "canonicalPublicCache:108 exact locked source bodies +7 exact locked JSR metadata bodies, public canonical URL only; drop original headers/time, including a cookie header observed in original cache. SHA256 URL filenames; exact body followed by newline// denoCacheMetadata= and JSON.stringify({url}). The unchanged production exporter and treeDigest verify the staged representation. Never upload the original cache."
+    },
+    "installedLinuxNpmTreeSha256": null,
+    "installedLinuxDenoCacheSha256": null,
+    "linuxStagingRequired": "Frozen lock/hash-checked synthetic-source staging on the intended runner, no lifecycle scripts or unreviewed install hooks. Independently establish the resulting platform-specific installed trees before the existing runtime owner record is published. Windows trees must not be substituted as Linux expected hashes."
+  },
+  "images": {
+    "database": { "indexSha256": "0450166354dc9c1d25f0322ac8b580774d4fb0184d2b087f6e4fe9499c66cf53", "linuxAmd64ManifestSha256": "4bfbe2e6d7909bd386b1b774683899deb12efa04a3eebaa141f164ffd04ada1d", "configSha256": "e671c63f6ad3a3bc0503d26bb6641bb2b8eddaabbfe1782ba56b7d2c0243b6d8" },
+    "storageInitializer": { "indexSha256": "95e0007f273e7c990ab81c44e021e4278b8953dd95ae2fbdc19fca047d4bd470", "linuxAmd64ManifestSha256": "9954ad0b23068bd35e531537283e6c48f080ba5dd64f6497acaff9274e3ab232", "configSha256": "e1236986230dccb8871a72b3c851376a8fb3a396bc2de1a82e7479f0aa666daf" },
+    "authInitializer": { "indexSha256": "7eb303831d170865840dbb3f9018b48561c988704ad1d9a2bafabb4e93e92da5", "linuxAmd64ManifestSha256": "181e2ccb879b130ba041e853a826dc27e579fa363e02148c059411febd6e6ac9", "configSha256": "3c621b0978cc4d69ec6ef9640d8f70a553afe3f1e3cd421a49d7d45e9524a9e3" },
+    "auth": { "indexSha256": "1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b", "linuxAmd64ManifestSha256": "839f529492d116b4e8b7777c953a27c381d34c15a744b1bcefde5eefaa1f9f9f", "configSha256": "1181bff5ba4ce440013a63cef9f4cf13024c432d705c9b1fbc9e5b949e852f48" },
+    "postgrest": { "indexSha256": "d155c6718ed9a9f990d159a2ab7c0a3f16944dbb6d0a0344557421042acfe0df", "linuxAmd64ManifestSha256": "bee9e1efe9d90d8f6be359f756e039dbb6e1972474bc271b7c49c5a495911a41", "configSha256": "1ad5f2ea5501150ec9c7953ae9bf04111ced39a53ca01fc0f08af6d0b7ba67be" },
+    "edge": { "indexSha256": "645d0e45446181f3e9d87efeef637b494615f32365befff00e2d2b0fe8535fef", "linuxAmd64ManifestSha256": "86b538ff617f02be90a6959bced93644c185ac4fdb7d24ab70ad22ea89893af3", "configSha256": "4a984fc0315d44a0141749d4851d46ff7ff21e8b57df9a9c460fd6ca1e3caab8" }
+  },
+  "imageDisposition": "All six pinned registry indices and unique linux/amd64 manifest/config chains were available and byte-digest verified. The approved adapter field named configImageId equals the index digest; the registry config blob has a different digest. Docker image-store semantics can make Docker inspect Id index-based. Do not infer a runtime defect or replace approved Id pins from the registry config alone. Preserve the approved adapter and require the intended runner's image-store mode, actual image inspect Id/RepoDigests/platform and container Image bindings before runtime; an incompatible store remains HOLD. No image was pulled and no runner observation is claimed.",
+  "evidenceRetrieval": {
+    "recipientPemSha256": null,
+    "recipientSpkiSha256": null,
+    "destinationIdentity": null,
+    "interfaceVerified": false,
+    "route": "Owner-controlled persistent Linux private storage, retrieved over an existing authenticated SSH/SFTP interface. No public GitHub artifacts, raw or sealed. If an ephemeral Actions runner is selected, an independently verified private off-runner route is required before acceptance. No new storage service is provisioned here.",
+    "requirements": [
+      "Owner supplies only RSA public PEM (>=3072 bits), its independent SHA256 and SPKI SHA256 fingerprint; no private key is generated, read, transmitted or committed.",
+      "Owner supplies the existing endpoint and independently verified SSH host-key fingerprint; do not accept trust-on-first-use. Authentication remains owner-side, not a private-key upload to public CI.",
+      "Separately authorize a non-sensitive sealed canary through that actual private interface: restricted access, exclusive destination, exact uploaded/readback bytes/hash/size, owner-local decrypt confirmation, retention and expiry. Offline fixtures prove validation logic only.",
+      "Use the existing 0700/0600 capture/seal/readback/plaintext-removal mechanism. Bind run/source, recipient fingerprint and sealed byte digest; do not disclose keys, raw logs, response bodies or private authorization in public outputs.",
+      "Agree a retention deadline of at least seven days for the actual run, covering the owner retrieval window. Require at least 24h remaining retention in the fresh canary proof. Verify exact readback and owner receipt before planned runner destruction. On missing/uncertain transfer or acknowledgement, HOLD without retry and preserve the private owner-controlled workspace.",
+      "An ephemeral runner cannot guarantee preservation after forced teardown; do not run acceptance there until private off-runner retrieval is actually verified and failure handling explicitly reviewed. Sealing alone proves neither delivery nor owner decryptability."
+    ]
+  },
+  "admission": { "provisionStorageMiB": 1920, "authMiB": 1728, "databaseMiB": 1536, "serviceOverlapMiB": 2368, "runtimeDiskMiB": 5120, "stagingDiskMiB": 10240 },
+  "preservedRuntimeGates": ["empty_daemon", "exact_loopback_ports", "externally_bound_tools_and_endpoint", "single_use_owner_authorization", "exact_identity_and_financial_assertions", "new_linux_receipts_only"],
+  "blockers": ["verify_intended_runner_image_store_and_actual_approved_inspect_bindings", "independently_bound_linux_installed_dependency_trees_and_daemon_identity", "owner_public_recipient_and_verified_private_retrieval_interface", "fresh_runtime_admission_and_separate_single_use_owner_authorization"]
+}

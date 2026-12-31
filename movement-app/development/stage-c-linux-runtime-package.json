@@ -1,0 +1,111 @@
+{
+  "schema": "BELT_LINUX_RUNTIME_PACKAGE_V1",
+  "preparationOnly": true,
+  "runtimeReady": false,
+  "approvedAdapterSha256": "1b12d4580ba3053a9b7813c84070423e17f3748c4c3c08873193ebd35280edbe",
+  "canary": {
+    "runId": 52877351528,
+    "artifactId": 18293871574,
+    "ownerLocalDecryption": "PASS_owner_reported",
+    "repeatRequired": false
+  },
+  "files": [
+    {
+      "path": "development/stage-c-linux-runtime.cjs",
+      "sha256": "437618f98e0fc955e937eeae7ffb691af678b09e7741ac79f006e761e24e52e8",
+      "bytes": 9233
+    },
+    {
+      "path": "development/stage-c-linux-runtime.test.cjs",
+      "sha256": "f2b12aa71b868ca07a4dfb046675f56675199f09a9c8e1212e259c361565e69d",
+      "bytes": 6235
+    },
+    {
+      "path": "development/stage-c-linux-runtime.steps.yml.review",
+      "sha256": "dacd12e33fc7e7149f8d2731f1d830c2caf254e314c73c281b330bad16ec76b0",
+      "bytes": 3204
+    },
+    {
+      "path": "development/stage-c-linux-public-cache.json",
+      "sha256": "cab46d0c568fcfd2481c7e330d2f591eb8c76d75e6fa8907cd862c88882d3cc5",
+      "bytes": 28183
+    },
+    {
+      "path": "development/stage-c-linux-prerequisites.cjs",
+      "sha256": "bf07cc1d2a27f65191bee18d00becede6fa607027f6464d0eddf97dee600cd51",
+      "bytes": 15581
+    },
+    {
+      "path": "development/stage-c-linux-prerequisites.json",
+      "sha256": "05bd0fcf819595f5573a643e241b9d9177b7306edba605fc8dcf2f09faaa3b8e",
+      "bytes": 10877
+    },
+    {
+      "path": "development/stage-c-github-evidence.cjs",
+      "sha256": "3e112c0a2dc64ab032c98763ba61bec8f7788b8d809a6ad012c14f584044042a",
+      "bytes": 10639
+    },
+    {
+      "path": "development/stage-c-linux-staging.cjs",
+      "sha256": "ca8bbd8e4f568c550c14c9b58eedfed189de50e31b042420a73452e5a713ad3a",
+      "bytes": 18257
+    },
+    {
+      "path": "development/stage-c-linux-staging.test.cjs",
+      "sha256": "230e5222b22fe1f9b8d8931df7ab1f2659b2916237de15648eec442957a2395c",
+      "bytes": 13163
+    },
+    {
+      "path": "development/stage-c-linux-staging.workflow.yml.review",
+      "sha256": "b02de4c0571ee7cd627729c57235e64ce116a835e7d996e4ee02c25d36ab7a86",
+      "bytes": 4964
+    }
+  ],
+  "stagingOnly": {
+    "entry": "development/stage-c-linux-staging.cjs",
+    "workflowDraft": "development/stage-c-linux-staging.workflow.yml.review",
+    "scope": "linux_prerequisite_readiness_only",
+    "runtimeGranted": false,
+    "pricingCertified": false,
+    "nativeCommands": "Pinned Node/Deno version, pinned Docker CLI version/info/ps/volume ls/network ls and six exact image inspect commands only. No free-form command input.",
+    "acquisition": "This entry is deliberately observation-only. setup-node acquires the pinned bootstrap Node in the draft. Other pinned tools, the locked npm tree, canonical public cache and images must already be staged by separately reviewed acquisition; absence/mismatch produces HOLD. No npm hook, image pull, daemon modification or service fallback is implemented.",
+    "paths": "Current Node executable; /usr/bin/docker; RUNNER_TEMP/belt-stage-c-tools/deno; repository node_modules; RUNNER_TEMP/belt-stage-c-public-cache. No authorization, acceptance or database path inputs.",
+    "evidence": "Existing RSA-OAEP-SHA256/AES256GCM sealer, exact owner PEM/SPKI pins, staging-specific canonical metadata, private exclusive ciphertext-only directory, two-file exact readback, seven-day retention, exact acknowledged artifact-ID download. Never label readiness as pricing acceptance.",
+    "wholeObservationSeconds": 300,
+    "nativeCommandSeconds": 15,
+    "independentNativeSettlementMilliseconds": 1500,
+    "jobMaximumMinutes": 10
+  },
+  "resourceFloors": {
+    "provisionStorageMiB": 1920,
+    "authMiB": 1728,
+    "databaseMiB": 1536,
+    "serviceOverlapMiB": 2368,
+    "runtimeDiskMiB": 5120,
+    "stagingDiskMiB": 10240
+  },
+  "deadlines": {
+    "existingWholeRunMinutes": 150,
+    "existingIndependentSettlementSeconds": 18,
+    "existingGuardedCleanupSeconds": 40,
+    "parentJobMaximumMinutes": 165
+  },
+  "stagingContract": [
+    "Use fresh isolated ubuntu-24.04 Linux amd64 only; verify exact Node/Deno/Docker CLI/dockerd and bundled support binaries from the pinned official archive metadata. Do not assume system Docker version or replace a live daemon without separate authority.",
+    "Stage npm from the exact frozen lock with npm ci --ignore-scripts --no-audit --no-fund. No lifecycle hooks, Windows node_modules or raw old cache transfer.",
+    "Reconstruct only the115 public cache records from exact https://jsr.io URLs. Each body + newline// denoCacheMetadata= + JSON.stringify({url}) must hash to its listed SHA. Filename is URL SHA. No original headers/time/cookies. Existing exporter and portable tree hash must match.",
+    "Before independent owner review, measure actual Linux installed npm tree, daemon executable/process and endpoint, containerd image-store mode, six exact image inspect Id/RepoDigests/platform/config chains, filesystem free-space and empty container/volume baseline. Readiness is not authority to run SQL.",
+    "Readiness JSON is externally digest-approved separately from the runtime package and canonical owner authorization; never measure a tree and automatically approve that same tree in the acceptance job. Reproduce staged bytes and compare against approved measurements on the actual acceptance runner.",
+    "Verify loopback ports55431/55434/55433 free; preserve55432. Bind actual DockerRootDir and containerd content/data filesystems; both require runtime disk floor if separate. No Windows backing-file/bridge recovery port.",
+    "Only after fresh explicit authority, reuse existing entry.main exactly once: official initialization, sequential Storage/Auth helpers, socket-only DB,109-source schema, B2/Stage C installation and fresh approved synthetic fixtures, then unchanged Stage C producer/server/frontend/consent/funded/race cases. No B1/B2 matrices or Windows retained-volume transfer.",
+    "Use private existing owner authorization and readiness paths. Never put private authorization bytes in workflow_dispatch inputs, repository variables, public logs or artifacts. Review the exact private renderer/expected digest after Linux staging establishes paths and installed tree pins.",
+    "Retain the existing entry and resource supervision/deadlines/settlement/cleanup. The new artifact gate requires fresh session and packet paths and verified plaintext removal. Native HOLD evidence may upload only when sealing/readback is confirmed.",
+    "Final job success requires native acceptance0 AND acknowledged encrypted upload/download exact readback. Failure/uncertainty preserves evidence and returns HOLD with no acceptance retry. Parent timeout can destroy an ephemeral runner: never promise durable evidence on forced termination before confirmed upload."
+  ],
+  "remainingBlockers": [
+    "Actual Linux installed npm tree digest, dockerd/process/endpoint and image-store observations require a separately authorized staging/readiness job; not fabricated here.",
+    "The separate staging-only entry/manual-job draft is prepared for delta review. It performs observations only and fails closed if its pre-staged tool/dependency/image inputs are missing. Exact acquisition/staging on the intended runner still requires separate review/authorization; no workflow is installed or dispatched.",
+    "The acceptance step fragment and pure canonical renderer remain unchanged. Final acceptance manual-job composition and private authorization bytes/SHA must use independently reviewed actual Linux staging measurements. Readiness never authorizes claims, containers, SQL or pricing acceptance.",
+    "Supplemental files are not yet synchronized to GitHub; current publication authority is not extended by this package. No dispatch or runtime operation is authorized by runtimeReady=false."
+  ]
+}

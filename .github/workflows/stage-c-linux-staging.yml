@@ -1,0 +1,88 @@
+# INERT manual staging-only draft. No acceptance, claims, services or SQL.
+# Missing pre-staged pinned tools/dependencies/images => sealed readiness HOLD.
+# No daemon replacement, image pull or dependency lifecycle hooks in this draft.
+name: BELT Linux prerequisite staging only
+on:
+  workflow_dispatch:
+    inputs:
+      approved_package_sha256:
+        description: Independently reviewed runtime supplement manifest SHA-256
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: belt-stage-c-linux-staging
+  cancel-in-progress: false
+jobs:
+  staging:
+    if: github.repository == 'appmeshach/myapp-backend' && github.ref == 'refs/heads/development/stage-c-linux'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: movement-app
+    env:
+      APPROVED_PACKAGE_SHA256: ${{ inputs.approved_package_sha256 }}
+      RECIPIENT_PUBLIC_PEM: ${{ vars.BELT_STAGE_C_RECIPIENT_PUBLIC_PEM }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.13.1'
+          package-manager-cache: false
+      - name: Verify package externally before loading staging source
+        run: |
+          node -e 'try{const f=require("node:fs"),p=require("node:path"),c=require("node:crypto"),h=b=>c.createHash("sha256").update(b).digest("hex"),b=f.readFileSync("development/stage-c-linux-runtime-package.json");if(!/^[a-f0-9]{64}$/.test(process.env.APPROVED_PACKAGE_SHA256)||h(b)!==process.env.APPROVED_PACKAGE_SHA256||h(f.readFileSync(process.execPath))!=="d95de52ccb76fb2c5775bf176f29f3025e4b19352c092aad51ce5d930717359f")throw 0;const seen=new Set();for(const r of JSON.parse(b).files){if(!/^[A-Za-z0-9_./-]+$/.test(r.path)||r.path.split("/").some(x=>["",".",".."].includes(x))||seen.has(r.path))throw 0;seen.add(r.path);for(let a=p.resolve(r.path);;a=p.dirname(a)){if(f.lstatSync(a).isSymbolicLink()||f.realpathSync(a)!==a)throw 0;if(p.dirname(a)===a)break;}const v=f.readFileSync(r.path);if(h(v)!==r.sha256||v.length!==r.bytes)throw 0;}if(!seen.has("development/stage-c-linux-staging.cjs"))throw 0;}catch{console.log("BELT_LINUX_STAGING=HOLD check=package_binding pricing_certified=no");process.exitCode=2;}'
+      - name: Observe prerequisite readiness only
+        id: readiness
+        continue-on-error: true
+        run: node development/stage-c-linux-staging.cjs stage "$APPROVED_PACKAGE_SHA256"
+      - name: Upload exact encrypted readiness packet
+        id: sealed
+        if: always() && steps.readiness.outputs.ready == 'true'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: belt-stage-c-staging-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/belt-stage-c-staging-${{ github.run_id }}-${{ github.run_attempt }}/evidence.sealed.json
+            ${{ runner.temp }}/belt-stage-c-staging-${{ github.run_id }}-${{ github.run_attempt }}/integrity.json
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: false
+          include-hidden-files: false
+          compression-level: 0
+      - name: Download exact acknowledged readiness packet
+        id: downloaded
+        if: always() && steps.sealed.outcome == 'success' && steps.sealed.outputs.artifact-id != ''
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with:
+          artifact-ids: ${{ steps.sealed.outputs.artifact-id }}
+          path: ${{ runner.temp }}/belt-stage-c-staging-download-${{ github.run_id }}-${{ github.run_attempt }}
+          digest-mismatch: error
+      - name: Confirm encrypted readiness exact readback
+        id: confirmed
+        if: always() && steps.downloaded.outcome == 'success'
+        env:
+          UPLOAD_OUTCOME: ${{ steps.sealed.outcome }}
+          ARTIFACT_ID: ${{ steps.sealed.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.sealed.outputs.artifact-digest }}
+          EXPECTED_METADATA_SHA256: ${{ steps.readiness.outputs.metadata_sha256 }}
+        run: node development/stage-c-linux-staging.cjs confirm "$APPROVED_PACKAGE_SHA256"
+      - name: Final readiness result only
+        if: always()
+        env:
+          STAGING_EXIT_CODE: ${{ steps.readiness.outputs.staging_exit_code }}
+          CONFIRM_OUTCOME: ${{ steps.confirmed.outcome }}
+        run: |
+          if [ "$STAGING_EXIT_CODE" = '0' ] && [ "$CONFIRM_OUTCOME" = 'success' ]; then
+            echo 'BELT_LINUX_STAGING=PASS scope=prerequisite_readiness_only pricing_certified=no runtime_granted=no'
+          else
+            echo 'BELT_LINUX_STAGING=HOLD scope=prerequisite_readiness_only pricing_certified=no runtime_granted=no no_retry=yes'
+            exit 2
+          fi

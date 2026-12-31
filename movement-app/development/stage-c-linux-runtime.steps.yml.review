@@ -1,0 +1,57 @@
+# INERT STEP FRAGMENT, not an installed workflow or authorization renderer.
+# Prerequisites: separately reviewed Linux staging; external package/readiness
+# digests; a fresh private canonical authorization; verified owner public PEM.
+# Parent manual job: reviewed branch only, contents/actions read, <=165min.
+# Do not provide private authorization as a public workflow input/variable.
+# A builtin-only pre-entry integrity step MUST check all package-listed hashes
+# against APPROVED_RUNTIME_PACKAGE_SHA256 before requiring any addon module.
+steps:
+  - name: Existing Stage C acceptance exactly once
+    id: runtime
+    continue-on-error: true # preserve sealed HOLD evidence; mandatory final gate below
+    run: |
+      node development/stage-c-linux-runtime.cjs "$RUNTIME_AUTHORIZATION_PATH" "$APPROVED_AUTHORIZATION_SHA256" "$READINESS_PATH" "$APPROVED_READINESS_SHA256" "$APPROVED_RUNTIME_PACKAGE_SHA256"
+  - name: Preserve only verified sealed PASS or HOLD evidence
+    id: runtime_upload
+    if: always() && steps.runtime.outputs.ready == 'true'
+    uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+    with:
+      name: belt-stage-c-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+      path: |
+        ${{ runner.temp }}/belt-stage-c-artifact-${{ github.run_id }}-${{ github.run_attempt }}/evidence.sealed.json
+        ${{ runner.temp }}/belt-stage-c-artifact-${{ github.run_id }}-${{ github.run_attempt }}/integrity.json
+      retention-days: 7
+      overwrite: false
+      include-hidden-files: false
+      if-no-files-found: error
+      compression-level: 0
+  - name: Read back exactly the acknowledged encrypted artifact
+    id: runtime_download
+    if: always() && steps.runtime_upload.outcome == 'success'
+    uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+    with:
+      artifact-ids: ${{ steps.runtime_upload.outputs.artifact-id }}
+      path: ${{ runner.temp }}/belt-stage-c-download-${{ github.run_id }}-${{ github.run_attempt }}
+      digest-mismatch: error
+  - name: Verify inner artifact and preserve actual acceptance exit
+    id: runtime_confirm
+    if: always() && steps.runtime_download.outcome == 'success'
+    env:
+      UPLOAD_OUTCOME: ${{ steps.runtime_upload.outcome }}
+      ARTIFACT_ID: ${{ steps.runtime_upload.outputs.artifact-id }}
+      ARTIFACT_DIGEST: ${{ steps.runtime_upload.outputs.artifact-digest }}
+      EXPECTED_METADATA_SHA256: ${{ steps.runtime.outputs.metadata_sha256 }}
+      ACCEPTANCE_EXIT_CODE: ${{ steps.runtime.outputs.acceptance_exit_code }}
+    run: node development/stage-c-linux-runtime.cjs confirm "$APPROVED_RUNTIME_PACKAGE_SHA256"
+  - name: Mandatory combined result; never mask HOLD or uncertain retention
+    if: always()
+    env:
+      ACCEPTANCE_EXIT_CODE: ${{ steps.runtime.outputs.acceptance_exit_code }}
+      CONFIRM_OUTCOME: ${{ steps.runtime_confirm.outcome }}
+    run: |
+      if [ "$ACCEPTANCE_EXIT_CODE" = 0 ] && [ "$CONFIRM_OUTCOME" = success ]; then
+        printf '%s\n' 'BELT_STAGE_C_LINUX=PASS scope=local_server_and_web native_disclosure=pending'
+      else
+        printf '%s\n' 'BELT_STAGE_C_LINUX=HOLD preserve_evidence=yes no_retry=yes'
+        exit 2
+      fi
