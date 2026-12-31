@@ -1,0 +1,43 @@
+# REVIEW DRAFT ONLY. Later destination: .github/workflows/stage-c-linux-source.yml
+# This job validates preparation sources only. It cannot run acceptance.
+name: Stage C Linux source review
+on:
+  workflow_dispatch:
+    inputs:
+      approved_source_sha256:
+        description: Independently approved source-allowlist SHA-256
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: stage-c-linux-source-review
+  cancel-in-progress: false
+jobs:
+  source-review:
+    if: github.repository == 'appmeshach/myapp-backend' && github.ref == 'refs/heads/development/stage-c-linux'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      APPROVED_SOURCE_SHA256: ${{ inputs.approved_source_sha256 }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: movement-app
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved during preparation
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.13.1'
+          package-manager-cache: false
+      - name: Verify exact reviewed source and schema mirrors
+        run: node development/stage-c-linux/profile.cjs "$APPROVED_SOURCE_SHA256"
+      - name: Install pinned parser and frontend dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Focused preparation checks only
+        run: node --test development/stage-c-linux/profile.test.cjs development/stage-c-linux/adapter.test.cjs
+# No secrets, lifecycle scripts, cache, artifacts, services or runtime job.
+# Acceptance remains HOLD until the Linux adapter and pins are reviewed.

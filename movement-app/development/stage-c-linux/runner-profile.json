@@ -1,0 +1,119 @@
+{
+  "schema": "BELT_STAGE_C_LINUX_PROFILE_V1",
+  "runtimeReady": false,
+  "scope": "fresh_synthetic_stage_c_server_and_web_only",
+  "repository": "appmeshach/myapp-backend",
+  "reviewBranch": "development/stage-c-linux",
+  "runner": {
+    "label": "ubuntu-24.04",
+    "architecture": "x64",
+    "vcpus": 4,
+    "memoryMiB": 16384,
+    "advertisedDiskGiB": 14
+  },
+  "tools": {
+    "node": {
+      "version": "24.13.1",
+      "archive": "node-v24.13.1-linux-x64.tar.xz",
+      "archiveSha256": "30215f90ea3cd04dfbc06e762c021393fa173a1d392974298bbc871a8e461089",
+      "source": "https://nodejs.org/en/blog/release/v24.13.1",
+      "linuxSha256": null
+    },
+    "deno": {
+      "version": "2.1.4",
+      "asset": "deno-x86_64-unknown-linux-gnu.zip",
+      "checksumAssetId": 212549413,
+      "source": "https://github.com/denoland/deno/releases/tag/v2.1.4",
+      "linuxSha256": null,
+      "archiveSha256": "54a81939cccb2af114c4d0a68a554cf4a04b1f08728e70f663f83781de19d785"
+    },
+    "docker": {
+      "endpoint": "unix:///var/run/docker.sock",
+      "versionContract": "The external owner record must pin exact Linux CLI bytes and CLI/daemon 29.10.2; absence or mismatch blocks before the run fence. Availability/acquisition remains separately authorized.",
+      "linuxSha256": null,
+      "version": "29.10.2"
+    }
+  },
+  "images": {
+    "database": {
+      "configImageId": "sha256:0450166354dc9c1d25f0322ac8b580774d4fb0184d2b087f6e4fe9499c66cf53",
+      "platform": "linux/amd64",
+      "registryManifest": "public.ecr.aws/supabase/postgres@sha256:0450166354dc9c1d25f0322ac8b580774d4fb0184d2b087f6e4fe9499c66cf53"
+    },
+    "storageInitializer": {
+      "configImageId": "sha256:95e0007f273e7c990ab81c44e021e4278b8953dd95ae2fbdc19fca047d4bd470",
+      "platform": "linux/amd64",
+      "registryManifest": "ghcr.io/supabase/cli/storage@sha256:95e0007f273e7c990ab81c44e021e4278b8953dd95ae2fbdc19fca047d4bd470"
+    },
+    "authInitializer": {
+      "configImageId": "sha256:7eb303831d170865840dbb3f9018b48561c988704ad1d9a2bafabb4e93e92da5",
+      "platform": "linux/amd64",
+      "registryManifest": "ghcr.io/supabase/cli/auth@sha256:7eb303831d170865840dbb3f9018b48561c988704ad1d9a2bafabb4e93e92da5"
+    },
+    "auth": {
+      "configImageId": "sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b",
+      "platform": "linux/amd64",
+      "registryManifest": "public.ecr.aws/supabase/gotrue@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b"
+    },
+    "postgrest": {
+      "configImageId": "sha256:d155c6718ed9a9f990d159a2ab7c0a3f16944dbb6d0a0344557421042acfe0df",
+      "platform": "linux/amd64",
+      "registryManifest": "public.ecr.aws/supabase/postgrest@sha256:d155c6718ed9a9f990d159a2ab7c0a3f16944dbb6d0a0344557421042acfe0df"
+    },
+    "edge": {
+      "configImageId": "sha256:645d0e45446181f3e9d87efeef637b494615f32365befff00e2d2b0fe8535fef",
+      "platform": "linux/amd64",
+      "registryManifest": "public.ecr.aws/supabase/edge-runtime@sha256:645d0e45446181f3e9d87efeef637b494615f32365befff00e2d2b0fe8535fef"
+    }
+  },
+  "dependencies": {
+    "npmLock": {
+      "path": "package-lock.json",
+      "sha256": "9cd9a863674661b9759758e98abde66e10a0fc013680dfd30a6b72d2f95254fb"
+    },
+    "denoLock": {
+      "path": "supabase/release-candidates/pricing-policy-v04/stage-c-local-acceptance-driver-wrapper-r4/deno.lock",
+      "sha256": "ad9782ad2f365a6b9bdf140a9f91e272718ebddf787a638faf767d8dbe734cd7"
+    },
+    "typescript": "6.0.3",
+    "postgresDriver": "jsr:@db/postgres@0.19.5",
+    "edgeRuntime": "1.77.1",
+    "denoCheckerNpm": [
+      "@types/node@22.5.4",
+      "undici-types@6.19.8"
+    ]
+  },
+  "serviceGraph": {
+    "databaseNetwork": "none",
+    "databaseHostPorts": [],
+    "socket": "/belt-owned/socket",
+    "serviceSocket": "/belt-stage-c-socket",
+    "internalNetwork": true,
+    "loopbackPorts": {
+      "auth": 55431,
+      "postgrest": 55434,
+      "edge": 55433
+    },
+    "preservePort": 55432,
+    "producerLogin": "belt_b2_fixture_test",
+    "producerGroup": "belt_b2_producer",
+    "producerGroupLogin": false,
+    "scope": "one fresh database and volume; sequential initializer/Storage/Auth helpers; Auth/PostgREST/Edge afterward; no Windows proxy or recovery"
+  },
+  "security": {
+    "hostedSecrets": false,
+    "privateWindowsTransfer": false,
+    "publicArtifacts": false,
+    "publicRawLogs": false,
+    "runtimeEnabled": false,
+    "privateEvidence": "0700/0600 run workspace, bounded private stdout/stderr capture, RSA-OAEP-SHA256/A256GCM owner-recipient sealed local readback before exact plaintext removal; no public artifact or upload path"
+  },
+  "blockers": [
+    "separately_authorized_verified_linux_executable_and_installed_dependency_hashes",
+    "owner_public_recipient_and_private_sealed_evidence_retention",
+    "independent_adapter_review_and_fresh_single_use_runtime_authorization"
+  ],
+  "imageBindingObservation": "Read-only cached image inspect: exact RepoDigests, config Id, linux/amd64; remote pull availability and selected manifest/config binding must be verified on Linux before creation.",
+  "implementationReady": true,
+  "initialization": "59 image SQL hashes and exact official executor from platform-plan.json; real helper histories 82 Auth/74 Storage; 109 source replay; corrected restricted Stage C SQL; fresh synthetic fixtures only"
+}

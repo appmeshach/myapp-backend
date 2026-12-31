@@ -1,0 +1,92 @@
+# INERT REVIEW DRAFT. Not installed in .github/workflows; no acceptance execution.
+# Existing owner public PEM only in repository variable BELT_STAGE_C_RECIPIENT_PUBLIC_PEM.
+name: Stage C encrypted evidence canary
+on:
+  workflow_dispatch:
+    inputs:
+      approved_source_sha256:
+        required: true
+        type: string
+      approved_evidence_tool_sha256:
+        required: true
+        type: string
+      approved_recipient_pem_sha256:
+        required: true
+        type: string
+      approved_recipient_spki_sha256:
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: belt-stage-c-evidence-canary
+  cancel-in-progress: false
+jobs:
+  canary:
+    if: github.repository == 'appmeshach/myapp-backend' && github.ref == 'refs/heads/development/stage-c-linux'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: movement-app
+    env:
+      APPROVED_SOURCE_SHA256: ${{ inputs.approved_source_sha256 }}
+      APPROVED_EVIDENCE_TOOL_SHA256: ${{ inputs.approved_evidence_tool_sha256 }}
+      APPROVED_RECIPIENT_PEM_SHA256: ${{ inputs.approved_recipient_pem_sha256 }}
+      APPROVED_RECIPIENT_SPKI_SHA256: ${{ inputs.approved_recipient_spki_sha256 }}
+      RECIPIENT_PUBLIC_PEM: ${{ vars.BELT_STAGE_C_RECIPIENT_PUBLIC_PEM }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.13.1'
+          package-manager-cache: false
+      - name: Verify externally approved helper and Node bytes
+        run: |
+          node -e 'try{const fs=require("fs"),c=require("crypto"),h=p=>c.createHash("sha256").update(fs.readFileSync(p)).digest("hex");if(!/^[a-f0-9]{64}$/.test(process.env.APPROVED_EVIDENCE_TOOL_SHA256)||h("development/stage-c-github-evidence.cjs")!==process.env.APPROVED_EVIDENCE_TOOL_SHA256||h(process.execPath)!=="d95de52ccb76fb2c5775bf176f29f3025e4b19352c092aad51ce5d930717359f")throw 0;}catch{console.log("BELT_EVIDENCE=HOLD category=source_or_tool_binding no_retry=yes");process.exitCode=2;}'
+      - name: Seal non-sensitive canary and exact local readback
+        id: packet
+        run: node development/stage-c-github-evidence.cjs prepare-canary
+      # The only upload step. No directory/wildcard upload or plaintext fallback.
+      - name: Upload verified ciphertext and public integrity metadata only
+        id: sealed
+        if: success() && steps.packet.outputs.ready == 'true'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: belt-stage-c-canary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/belt-stage-c-artifact-${{ github.run_id }}-${{ github.run_attempt }}/evidence.sealed.json
+            ${{ runner.temp }}/belt-stage-c-artifact-${{ github.run_id }}-${{ github.run_attempt }}/integrity.json
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: false
+          include-hidden-files: false
+          compression-level: 0
+      - name: Download exactly the acknowledged artifact
+        id: downloaded
+        if: success() && steps.sealed.outcome == 'success' && steps.sealed.outputs.artifact-id != ''
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          artifact-ids: ${{ steps.sealed.outputs.artifact-id }}
+          path: ${{ runner.temp }}/belt-stage-c-download-${{ github.run_id }}-${{ github.run_attempt }}
+          digest-mismatch: error
+      - name: Confirm exact inner bytes; retain pending owner-local decryption
+        if: success() && steps.downloaded.outcome == 'success'
+        env:
+          UPLOAD_OUTCOME: ${{ steps.sealed.outcome }}
+          ARTIFACT_ID: ${{ steps.sealed.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.sealed.outputs.artifact-digest }}
+          EXPECTED_METADATA_SHA256: ${{ steps.packet.outputs.metadata_sha256 }}
+        run: node development/stage-c-github-evidence.cjs confirm-download
+      - name: Sanitized failure result; no retry or raw-file fallback
+        if: failure() || cancelled()
+        run: |
+          printf '%s\n' 'BELT_EVIDENCE=HOLD category=artifact_canary no_retry=yes owner_decryption=unconfirmed'
+          exit 2
+# A future acceptance job may reuse the same exact-file upload gate on sealed
+# PASS or HOLD evidence. This canary never invokes Stage C or certifies pricing.

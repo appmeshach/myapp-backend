@@ -1,0 +1,12 @@
+{
+  "lock": {
+    "path": "./deno.lock",
+    "frozen": true
+  },
+  "imports": {
+    "@db/postgres": "jsr:@db/postgres@0.19.5"
+  },
+  "compilerOptions": {
+    "strict": true
+  }
+}

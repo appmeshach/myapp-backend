@@ -1,0 +1,11 @@
+{
+  "schema": "belt_fixture_json_v1",
+  "version": "belt-b2-isolated-corridor-v1",
+  "scope": "isolated_fixture",
+  "route": {
+    "type": "LineString",
+    "coordinates": [[3.5852, 6.4698], [3.52, 6.43], [3.49, 6.432], [3.443, 6.431], [3.4219, 6.4281]]
+  },
+  "qualifiedIntervalMeters": [10000, 11583],
+  "geographicEvents": []
+}

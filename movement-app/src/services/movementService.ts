@@ -1,4 +1,7 @@
+import { scopedMovementQuery, movementMutationFailure, type MovementRequestScope } from './movementRequestScope';
+import { AuthenticatedReadError, awaitRead, rpcReadError, throwIfReadAborted } from './authenticatedRead';
 import { supabase } from '../lib/supabase';
+import { isValidOfferedPassengerPlaces, offeredPassengerPlacesMessage } from './offeredPassengerPlaces';
 import {
   AcceptedAlignment,
   MovementFundingStatus,
@@ -49,27 +52,35 @@ function parseMovementFunding(data: unknown, agreementId: string, version?: numb
   return { financialAgreementId:x.financial_agreement_id, agreementVersion:x.agreement_version, alignmentId:x.alignment_id,
     fundingStatus:x.funding_status, requiredMinor:x.required_minor, heldMinor:x.held_minor, currency:'NGN', fullyHeldAt:x.fully_held_at as string|null };
 }
-export async function holdMyMovementFunds(financialAgreementId: string, expectedAgreementVersion: number): Promise<MovementFundingStatus> {
+export async function holdMyMovementFunds(financialAgreementId: string, expectedAgreementVersion: number, scope?: MovementRequestScope): Promise<MovementFundingStatus> {
   try {
     if (!fundingUuid(financialAgreementId) || !Number.isInteger(expectedAgreementVersion) || expectedAgreementVersion<1 || expectedAgreementVersion>2147483647) throw new Error();
-    const {data,error}=await supabase.rpc('hold_my_movement_funds',{p_financial_agreement_id:financialAgreementId,p_expected_agreement_version:expectedAgreementVersion});
+    const query = supabase.rpc('hold_my_movement_funds', {p_financial_agreement_id:financialAgreementId,p_expected_agreement_version:expectedAgreementVersion});
+    const {data,error}=await (scope ? scopedMovementQuery(query, scope) : query);
+    if (scope && error?.code === '23514' && error.message === 'Insufficient available movement balance') {
+      throw new Error('movement_funding_insufficient_balance');
+    }
     if (error) throw new Error();
     const result=parseMovementFunding(data,financialAgreementId,expectedAgreementVersion);
     if (result.fundingStatus !== 'held') throw new Error();
     return result;
-  } catch { throw new Error('movement_funding_unavailable'); }
+  } catch (error) {
+    if (error instanceof Error && error.message === 'movement_funding_insufficient_balance') throw error;
+    throw new Error('movement_funding_unavailable');
+  }
 }
-export async function getMyMovementFundingStatus(financialAgreementId: string): Promise<MovementFundingStatus> {
+export async function getMyMovementFundingStatus(financialAgreementId: string, scope?: MovementRequestScope): Promise<MovementFundingStatus> {
   try {
     if (!fundingUuid(financialAgreementId)) throw new Error();
-    const {data,error}=await supabase.rpc('get_my_movement_funding_status',{p_financial_agreement_id:financialAgreementId});
+    const query = supabase.rpc('get_my_movement_funding_status', {p_financial_agreement_id:financialAgreementId});
+    const {data,error}=await (scope ? scopedMovementQuery(query, scope) : query);
     if (error) throw new Error();
     return parseMovementFunding(data,financialAgreementId);
   } catch { throw new Error('movement_funding_unavailable'); }
 }
 
 export async function acceptMyFinancialProposalAsRequester(
-  financialProposalId: string, expectedProposalVersion: number,
+  financialProposalId: string, expectedProposalVersion: number, scope?: MovementRequestScope,
 ): Promise<FinancialProposalRequesterMaterialization> {
   const uuid = (v: unknown): v is string => typeof v === 'string'
     && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
@@ -87,9 +98,10 @@ export async function acceptMyFinancialProposalAsRequester(
   try {
     if (!uuid(financialProposalId) || !Number.isInteger(expectedProposalVersion)
       || expectedProposalVersion < 1 || expectedProposalVersion > 2147483647) throw new Error();
-    const { data, error } = await supabase.rpc('accept_my_financial_proposal_as_requester', {
+    const query = supabase.rpc('accept_my_financial_proposal_as_requester', {
       p_financial_proposal_id: financialProposalId, p_expected_proposal_version: expectedProposalVersion,
     });
+    const { data, error } = await (scope ? scopedMovementQuery(query, scope) : query);
     if (error || !Array.isArray(data) || data.length !== 1) throw new Error();
     const value: unknown = data[0];
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error();
@@ -113,7 +125,7 @@ export async function acceptMyFinancialProposalAsRequester(
 }
 
 export async function acceptMyFinancialProposalAsOfferer(
-  input: AcceptFinancialProposalAsOffererInput,
+  input: AcceptFinancialProposalAsOffererInput, scope?: MovementRequestScope,
 ): Promise<FinancialProposalOffererConsent> {
   const uuid = (v: unknown): v is string => typeof v === 'string'
     && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
@@ -132,11 +144,12 @@ export async function acceptMyFinancialProposalAsOfferer(
     if (!input || !uuid(input.financialProposalId) || !uuid(input.movementOfferId)
       || !Number.isInteger(input.expectedProposalVersion) || input.expectedProposalVersion < 1
       || input.expectedProposalVersion > 2147483647) throw new Error();
-    const { data, error } = await supabase.rpc('accept_my_financial_proposal_as_offerer', {
+    const query = supabase.rpc('accept_my_financial_proposal_as_offerer', {
       p_financial_proposal_id: input.financialProposalId,
       p_expected_proposal_version: input.expectedProposalVersion,
       p_movement_offer_id: input.movementOfferId,
     });
+    const { data, error } = await (scope ? scopedMovementQuery(query, scope) : query);
     if (error || !Array.isArray(data) || data.length !== 1) throw new Error();
     const value: unknown = data[0];
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error();
@@ -155,7 +168,7 @@ export async function acceptMyFinancialProposalAsOfferer(
   }
 }
 
-export async function getMyFinancialProposal(financialProposalId: string): Promise<SafeFinancialProposal | null> {
+export async function getMyFinancialProposal(financialProposalId: string, scope?: MovementRequestScope): Promise<SafeFinancialProposal | null> {
   const uuid = (v: unknown): v is string => typeof v === 'string'
     && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(v);
   const integer = (v: unknown, min: number): v is number => typeof v === 'number'
@@ -175,9 +188,10 @@ export async function getMyFinancialProposal(financialProposalId: string): Promi
   };
   try {
     if (!uuid(financialProposalId)) throw new Error();
-    const { data, error } = await supabase.rpc('get_my_financial_proposal', {
+    const query = supabase.rpc('get_my_financial_proposal', {
       p_financial_proposal_id: financialProposalId,
     });
+    const { data, error } = await (scope ? scopedMovementQuery(query, scope) : query);
     if (error || !Array.isArray(data) || data.length > 1) throw new Error();
     if (data.length === 0) return null;
     const value: unknown = data[0];
@@ -338,7 +352,9 @@ export type ActiveMovementContinuation = {
 
 export async function listMyActiveMovementContinuations(
   limit: number = 20,
+  scope?: MovementRequestScope,
 ): Promise<ActiveMovementContinuation[]> {
+  const problem = 'active_movement_recovery_unavailable';
   const safeLabel = (value: unknown): value is string => typeof value === 'string'
     && !!value.trim() && value.length <= 500 && !/[\u0000-\u001f\u007f-\u009f]/.test(value);
   const timestamp = (value: unknown): value is string => {
@@ -353,10 +369,11 @@ export async function listMyActiveMovementContinuations(
   };
   try {
     if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw new Error();
-    const { data, error } = await supabase.rpc(
+    const { data, error, status } = await awaitRead(() => scopedMovementQuery(supabase.rpc(
       'list_my_active_movement_continuations', { p_limit: limit },
-    );
-    if (error || !Array.isArray(data) || data.length > limit) throw new Error();
+    ), scope), scope?.signal, problem);
+    if (error) throw rpcReadError(error, status, problem);
+    if (!Array.isArray(data) || data.length > limit) throw new Error();
     const keys = ['destination_area', 'movement_need_id', 'origin_area', 'started_at'];
     const seen = new Set<string>();
     return data.map((value: unknown): ActiveMovementContinuation => {
@@ -376,8 +393,10 @@ export async function listMyActiveMovementContinuations(
         originArea: row.origin_area, destinationArea: row.destination_area, startedAt: row.started_at,
       };
     });
-  } catch {
-    throw new Error('active_movement_recovery_unavailable');
+  } catch (error) {
+    throwIfReadAborted(scope?.signal);
+    if (error instanceof AuthenticatedReadError) throw error;
+    throw new AuthenticatedReadError('invalid-response', problem);
   }
 }
 
@@ -463,18 +482,20 @@ interface PostActivationVehicleRpcRow {
 }
 
 export async function createMovementNeed(
-  input: CreateMovementNeedInput
+  input: CreateMovementNeedInput,
+  scope?: MovementRequestScope,
 ): Promise<CreatedMovementNeed> {
-  const { data, error } = await supabase.rpc('create_movement_need', {
+  const { data, error, status } = await scopedMovementQuery(supabase.rpc('create_movement_need', {
     p_request_id: input.requestId,
     p_origin_location_reference_id: input.originLocationReferenceId,
     p_destination_location_reference_id: input.destinationLocationReferenceId,
     p_earliest_departure_at: input.earliestDepartureAt,
     p_latest_departure_at: input.latestDepartureAt ?? null,
     p_people_count: input.peopleCount ?? 1,
-  });
+  }), scope);
 
   if (error) {
+    if (scope) throw movementMutationFailure(error, status);
     throw error;
   }
 
@@ -492,11 +513,13 @@ export async function createMovementNeed(
 }
 
 export async function discoverMaskedMovementNeeds(
-  limit: number = 20
+  limit: number = 20,
+  scope?: MovementRequestScope,
 ): Promise<MaskedMovementNeed[]> {
-  const { data, error } = await supabase.rpc('discover_masked_movement_needs', {
+  const query = supabase.rpc('discover_masked_movement_needs', {
     p_limit: limit,
   });
+  const { data, error } = await (scope ? scopedMovementQuery(query, scope) : query);
 
   if (error) {
     throw error;
@@ -521,9 +544,13 @@ export async function discoverMaskedMovementNeeds(
 }
 
 export async function createMovementOffer(
-  input: CreateMovementOfferInput
+  input: CreateMovementOfferInput,
+  scope?: MovementRequestScope,
 ): Promise<CreatedMovementOffer> {
-  const { data, error } = await supabase.rpc('create_movement_offer', {
+  if (!isValidOfferedPassengerPlaces(input.seatsOffered)) {
+    throw new Error(offeredPassengerPlacesMessage);
+  }
+  const query = supabase.rpc('create_movement_offer', {
     p_movement_need_id: input.movementNeedId,
     p_route_match_evidence_id: input.routeMatchEvidenceId,
     p_availability_id: input.availabilityId,
@@ -532,6 +559,8 @@ export async function createMovementOffer(
     p_proposed_dropoff_area: input.proposedDropoffArea ?? null,
     p_estimated_arrival_minutes: input.estimatedArrivalMinutes ?? null,
   });
+  const { data, error } = await (scope ? scopedMovementQuery(query, scope) : query);
+  throwIfReadAborted(scope?.signal);
 
   if (error) {
     throw error;
@@ -559,9 +588,13 @@ export interface CreateMovementOfferFromInterestInput {
 }
 
 export async function createMovementOfferFromInterest(
-  input: CreateMovementOfferFromInterestInput
+  input: CreateMovementOfferFromInterestInput,
+  scope?: MovementRequestScope,
 ): Promise<CreatedMovementOffer> {
-  const { data, error } = await supabase.rpc(
+  if (!isValidOfferedPassengerPlaces(input.seatsOffered)) {
+    throw new Error(offeredPassengerPlacesMessage);
+  }
+  const query = supabase.rpc(
     'create_movement_offer_from_interest',
     {
       p_interest_id: input.interestId,
@@ -574,6 +607,8 @@ export async function createMovementOfferFromInterest(
         input.estimatedArrivalMinutes ?? null,
     }
   );
+  const { data, error } = await (scope ? scopedMovementQuery(query, scope) : query);
+  throwIfReadAborted(scope?.signal);
 
   if (error) {
     throw error;
@@ -598,12 +633,14 @@ export async function createMovementOfferFromInterest(
 
 export async function discoverMaskedOffersForMyNeed(
   movementNeedId: string,
-  limit: number = 20
+  limit: number = 20,
+  scope?: MovementRequestScope,
 ): Promise<MaskedMovementOffer[]> {
-  const { data, error } = await supabase.rpc('discover_masked_offers_for_my_need', {
+  const query = supabase.rpc('discover_masked_offers_for_my_need', {
     p_movement_need_id: movementNeedId,
     p_limit: limit,
   });
+  const { data, error } = await (scope ? scopedMovementQuery(query, scope) : query);
 
   if (error) {
     throw error;
@@ -658,11 +695,13 @@ export async function acceptMovementOffer(
 }
 
 export async function getMyAlignmentStatus(
-  alignmentId: string
+  alignmentId: string,
+  scope?: MovementRequestScope,
 ): Promise<AlignmentStatusSummary> {
-  const { data, error } = await supabase.rpc('get_my_alignment_status', {
+  const query = supabase.rpc('get_my_alignment_status', {
     p_alignment_id: alignmentId,
   });
+  const { data, error } = await (scope ? scopedMovementQuery(query, scope) : query);
 
   if (error) {
     throw error;
@@ -688,11 +727,13 @@ export async function getMyAlignmentStatus(
 }
 
 export async function getPostActivationPeople(
-  movementNeedId: string
+  movementNeedId: string,
+  scope?: MovementRequestScope,
 ): Promise<PostActivationPerson[]> {
-  const { data, error } = await supabase.rpc('get_post_activation_people', {
+  const query = supabase.rpc('get_post_activation_people', {
     p_movement_need_id: movementNeedId,
   });
+  const { data, error } = await scopedMovementQuery(query, scope);
 
   if (error) {
     throw error;
@@ -714,11 +755,13 @@ export async function getPostActivationPeople(
 }
 
 export async function getPostActivationVehicle(
-  movementNeedId: string
+  movementNeedId: string,
+  scope?: MovementRequestScope,
 ): Promise<PostActivationVehicle | null> {
-  const { data, error } = await supabase.rpc('get_post_activation_vehicle', {
+  const query = supabase.rpc('get_post_activation_vehicle', {
     p_movement_need_id: movementNeedId,
   });
+  const { data, error } = await scopedMovementQuery(query, scope);
 
   if (error) {
     throw error;
@@ -763,20 +806,22 @@ function parseMovementActivation(data: unknown, agreementId: string, version: nu
   return {financialAgreementId:r.financial_agreement_id,agreementVersion:version,alignmentId:r.alignment_id,
     alignmentStatus:r.alignment_status as MovementActivationReadiness['alignmentStatus'],activationStatus:state as MovementActivationReadiness['activationStatus'],activatedAt:r.activated_at as string|null};
 }
-export async function activateMyFundedMovement(financialAgreementId: string, expectedAgreementVersion: number): Promise<FundedMovementActivation> {
+export async function activateMyFundedMovement(financialAgreementId: string, expectedAgreementVersion: number, scope?: MovementRequestScope): Promise<FundedMovementActivation> {
   try {
     if (!fundingUuid(financialAgreementId) || !Number.isInteger(expectedAgreementVersion) || expectedAgreementVersion<1 || expectedAgreementVersion>2147483647) throw new Error();
-    const {data,error}=await supabase.rpc('activate_my_funded_movement',{p_financial_agreement_id:financialAgreementId,p_expected_agreement_version:expectedAgreementVersion});
+    const query = supabase.rpc('activate_my_funded_movement', {p_financial_agreement_id:financialAgreementId,p_expected_agreement_version:expectedAgreementVersion});
+    const {data,error}=await (scope ? scopedMovementQuery(query, scope) : query);
     if (error) throw new Error();
     const result=parseMovementActivation(data,financialAgreementId,expectedAgreementVersion,false);
     return {financialAgreementId:result.financialAgreementId,agreementVersion:result.agreementVersion,alignmentId:result.alignmentId,
       alignmentStatus:result.alignmentStatus as FundedMovementActivation['alignmentStatus'],activatedAt:result.activatedAt as string};
   } catch {throw new Error('movement_activation_unavailable');}
 }
-export async function getMyMovementActivationStatus(financialAgreementId: string, expectedAgreementVersion: number): Promise<MovementActivationReadiness> {
+export async function getMyMovementActivationStatus(financialAgreementId: string, expectedAgreementVersion: number, scope?: MovementRequestScope): Promise<MovementActivationReadiness> {
   try {
     if (!fundingUuid(financialAgreementId) || !Number.isInteger(expectedAgreementVersion) || expectedAgreementVersion<1 || expectedAgreementVersion>2147483647) throw new Error();
-    const {data,error}=await supabase.rpc('get_my_movement_activation_status',{p_financial_agreement_id:financialAgreementId,p_expected_agreement_version:expectedAgreementVersion});
+    const query = supabase.rpc('get_my_movement_activation_status', {p_financial_agreement_id:financialAgreementId,p_expected_agreement_version:expectedAgreementVersion});
+    const {data,error}=await (scope ? scopedMovementQuery(query, scope) : query);
     if (error) throw new Error();
     return parseMovementActivation(data,financialAgreementId,expectedAgreementVersion,true);
   } catch {throw new Error('movement_activation_unavailable');}
