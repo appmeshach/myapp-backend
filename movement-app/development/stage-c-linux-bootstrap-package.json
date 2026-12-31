@@ -1,0 +1,100 @@
+{
+  "schema": "BELT_LINUX_BOOTSTRAP_PACKAGE_V1",
+  "preparationOnly": true,
+  "runtimeReady": false,
+  "pricingAcceptanceAllowed": false,
+  "approvedRuntimePackageSha256": "bb3ce14b670c48758f88507c63a0da4361db78e8399da8afaf43eb19dd699886",
+  "approvedAdapterSha256": "1b12d4580ba3053a9b7813c84070423e17f3748c4c3c08873193ebd35280edbe",
+  "publishedDevelopmentCommit": "d7a5e9b83167777acf30462e4df7871657b30988",
+  "publishedMainCommit": "82f3415272897f32940f6ccfebbb9c663f295cc0",
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap.cjs",
+      "sha256": "f408fea895a04a00709e2d4d39690cf9f4a4b9bad1565f421bb42303cf333c9c",
+      "bytes": 29315
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap.sh",
+      "sha256": "d9e548cb410e0994ad5b964851add311a143c9d42e40073576d384554c493c86",
+      "bytes": 5249
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap.test.cjs",
+      "sha256": "02e59b46f433433931d0144648f40386186ec565d77baf95ce64160d04f5a72a",
+      "bytes": 18017
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap.workflow.yml.review",
+      "sha256": "c031b4ab545f459ee90082929c45d53350d94f0ce0c70950ca2a6745df5b00db",
+      "bytes": 4650
+    }
+  ],
+  "pins": {
+    "record": "development/stage-c-linux-prerequisites.json",
+    "recordSha256": "05bd0fcf819595f5573a643e241b9d9177b7306edba605fc8dcf2f09faaa3b8e",
+    "node": "24.13.1",
+    "deno": "2.1.4",
+    "dockerClientAndDaemon": "29.10.2",
+    "dockerExecutableMembers": 8,
+    "npmLockSha256": "9cd9a863674661b9759758e98abde66e10a0fc013680dfd30a6b72d2f95254fb",
+    "npmIntegrityRecords": 655,
+    "publicCacheManifestSha256": "cab46d0c568fcfd2481c7e330d2f591eb8c76d75e6fa8907cd862c88882d3cc5",
+    "publicCacheFiles": 115,
+    "publicCacheTreeSha256": "ac114b2b672f3da883722ee60e4da9ab4fcc867af5fe37b52e72c8f4072d3ba6",
+    "imageCount": 6,
+    "imageSource": "Exact existing registry index/linux-amd64/config chains and unchanged runner-profile registryManifest/configImageId bindings; never mutable tags or automatically substituted inspect IDs."
+  },
+  "phases": [
+    "Builtin workflow SHA256 verification of external bootstrap digest and all four source artifacts before launcher execution.",
+    "Pre-existing trusted Ubuntu OS utilities verify the public recipient PEM, resources, official Node archive/release checksum and streamed ELF BEFORE extraction/installation; recheck installed ELF before its first execution.",
+    "Enter a fresh mount/PID namespace under noninteractive sudo; reject the host namespace or any non-init session. Drop to the original runner UID with no-new-privs for all Deno/Docker/cache/npm acquisition.",
+    "Verify exact Deno ZIP and Docker TGZ archive and publisher checksums, bounded extraction, exact ELF members before writing/execution, and every extracted Node bundle file before npm. Use fixed official origins, bounded HTTPS, no retries or inherited credentials/proxy config.",
+    "Download only the115 canonical public JSR bodies; drop all HTTP headers. Verify every canonical file and complete tree. Run only the locked npm ci with ignore-scripts/no-audit/no-fund and empty HOME/config/cache boundaries; reject existing target/.npmrc/shrinkwrap paths.",
+    "Privileged namespace-local bind/overlay mounts supply fresh /run, Docker/containerd stores and configurations and pinned /usr/bin Docker components. Original stock daemon, host socket, data, files and binaries are untouched.",
+    "Create exactly one run-bound bridge after absent-name and nonoverlapping-subnet checks. Disable iptables/ip6tables/IP-forward/IP-masquerading changes. Start exactly one pinned private daemon, pull only six exact digest/platform references, create no workload container or volume.",
+    "Invoke the unchanged published staging-only CLI as a separate read-only process against its original approved runtime package digest. It measures npm tree, cache, exact daemon/store/images/ports/resources; no acceptance or claim construction.",
+    "Independently settle the exact pinned daemon, verify/delete only the exact owned bridge and read back absence, and require no active namespace descendants or unresolved operation markers. Namespace init exits explicitly after evidence handling; kernel namespace teardown contains remaining clients. Uncertainty is HOLD, never successful cleanup.",
+    "Reuse existing encryption/packet/readback interfaces. The outer sealed bootstrap report embeds only the confirmed encrypted observer packet. Export exactly evidence.sealed.json and integrity.json, privately, with seven-day artifact retention and exact acknowledged-ID/download/digest readback. Missing/partial observer evidence remains an encrypted HOLD when sealing succeeds."
+  ],
+  "deadlines": {
+    "downloadSeconds": 120,
+    "unprivilegedAcquisitionChildSeconds": 900,
+    "eachImagePullSeconds": 180,
+    "privateDaemonReadinessSeconds": 30,
+    "unchangedObserverInternalSeconds": 300,
+    "observerParentSeconds": 305,
+    "newWholeSessionMinutes": 35,
+    "launcherSessionLimitMinutes": 40,
+    "launcherKillGraceSeconds": 30,
+    "jobMaximumMinutes": 50,
+    "existingAcceptanceDeadlinesChanged": false
+  },
+  "admission": {
+    "availableMiB": 2368,
+    "stagingDiskMiB": 10240,
+    "dockerAndContainerdDiskMiB": 5120,
+    "beforeAcquisitionAndAfterAcquisitionAndBeforeDaemon": true,
+    "beforeEachImageAndUnchangedObserver": true,
+    "freeLoopbackPorts": [55431, 55434, 55433],
+    "preservePort": 55432
+  },
+  "hostTrustBase": {
+    "scope": "GitHub-hosted Ubuntu24.04 x64 disposable VM/kernel and existing root-owned OS utilities, plus commit-pinned Actions. These launch/verify the first acquired Node; they are NOT misrepresented as newly archive-pinned BELT executables.",
+    "launcherUtilities": ["bash", "env", "id", "realpath", "awk", "df", "tail", "mkdir", "timeout", "curl", "sha256sum", "tar", "dirname", "readlink", "sudo", "unshare", "jq"],
+    "rootSessionUtilities": ["/usr/bin/setpriv", "/usr/bin/mount", "/usr/sbin/ip"],
+    "rootSessionUtilityChecks": "Must be root-owned/non-group-or-world-writable regular files. Capture SHA256 in the private report and rehash before each use. No arbitrary executable path/command input.",
+    "independentBytePinsForOsUtilities": false,
+    "reviewRequirement": "Approve this explicit base-OS trust boundary and namespace/bridge capabilities before live use; otherwise HOLD and establish a separately pinned base image. No credentials, private key or repository setting change is required."
+  },
+  "environmentRequirements": [
+    "Fresh GitHub-hosted Ubuntu24.04 x64 VM, correct repository/development ref and run_attempt=1; existing externally reviewed bootstrap manifest digest and public recipient variable. No dispatch is authorized now.",
+    "Noninteractive sudo, mount and PID namespaces with private /proc, overlayfs on /usr/bin, bind mounts and one owned bridge via CAP_NET_ADMIN. Initial /run, /var/lib/docker, /var/lib/containerd, /etc/docker, /etc/containerd must be existing nonsymlink directory mountpoints.",
+    "Existing Ubuntu utility trust-base approval and absolute helper paths; no new global interpreter installation. The shell launcher and Linux namespace behavior require later authorized Linux verification; Windows offline tests are not kernel/daemon runtime evidence.",
+    "HTTPS reachability to exact official Node/Deno/Docker/JSR/npm and pinned public image registries/CDNs; enough staging/runtime disk for all layers. No credentialed/private registry fallback, prune or host-data transfer.",
+    "Actual Docker29.10.2 containerd-store semantics must yield the original six approved inspect identities. A mismatch is HOLD, not authority to change pins. Actual Linux npm-tree digest remains pending independent approval.",
+    "Review and separately publish the new bootstrap sources/workflow only after independent approval. The existing published workflow remains unchanged and must not be dispatched on an unprepared runner.",
+    "Only ciphertext is retained seven days; owner-local review/decryption of new readiness evidence remains a later owner step. The verified canary/key are reused, never regenerated or repeated. Forced VM termination before acknowledged upload can still lose evidence; no false durability guarantee."
+  ],
+  "cleanupScope": "Only the newly spawned namespace-local pinned daemon/processes and captured run-specific bridge identity. No stock daemon stop/restart, host binary/config/data replacement, Docker prune/remove, application containers, SQL or protected-resource action. Public dependency/image caches stay confined to the disposable job workspace and disappear with VM disposal. No plaintext log or credential file is uploaded.",
+  "remainingRuntimeAuthority": "Independent delta review, exact source publication approval, then a separately bound one-run bootstrap/readiness grant. Pricing acceptance remains a different authorization after actual readiness approval."
+}
