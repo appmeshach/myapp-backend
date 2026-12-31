@@ -1,0 +1,44 @@
+{
+  "schema": "BELT_LINUX_HOLD_DIAGNOSTIC_DELTA_V1",
+  "preparationOnly": true,
+  "runtimeAuthorized": false,
+  "publicationAuthorized": false,
+  "privateKeyAccessAuthorized": false,
+  "approvedBootstrapPackageSha256": "1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201",
+  "approvedRuntimePackageSha256": "bb3ce14b670c48758f88507c63a0da4361db78e8399da8afaf43eb19dd699886",
+  "approvedAdapterSha256": "1b12d4580ba3053a9b7813c84070423e17f3748c4c3c08873193ebd35280edbe",
+  "files": [
+    {
+      "path": "development/stage-c-github-evidence-r2.cjs",
+      "sha256": "9f110260fc95366d1d3cfb9d44a0d4b0d0b935f7798bcf5be55a6621161648f7",
+      "bytes": 8403
+    },
+    {
+      "path": "development/stage-c-host-utility-diagnostics.cjs",
+      "sha256": "81310140f75535af9832407a6267c0ed5adeb18a0066f252d05c7d70dad00644",
+      "bytes": 3757
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-r2.cjs",
+      "sha256": "f47f9bb32a18698ec182375b4879610e9701085e88825ea6eb4572072e9eb9ae",
+      "bytes": 29035
+    },
+    {
+      "path": "development/stage-c-linux-hold-diagnostic.test.cjs",
+      "sha256": "6a4335618b0094a6203ecd1db80403e5e134d1eabbb2d8302026491ab1e7c16e",
+      "bytes": 13312
+    }
+  ],
+  "historicalRun": {
+    "runId": "53006813377",
+    "runAttempt": "1",
+    "artifactId": "18345719210",
+    "commit": "d06cb8dedf9f429b28997e3c3b2e815a9f4c7b3f",
+    "archiveSha256": "c399395c13dfa0ec56f308e04528a9869b7c9e3f571b7b756463a58eed65f7f7",
+    "metadataSha256": "1f0dc0c52c611ec541715f4ac63df87b4e713447f13359237a999f7c479f2e75",
+    "bootstrapPackageSha256": "1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201"
+  },
+  "scope": "Versioned extension of existing owner-local verifier and only the bootstrap host-utility diagnostics. Original canary, bootstrap/runtime packages, 187-source adapter, workflows, shell launcher, dependencies and pricing remain unchanged. No runtime command or publication grant.",
+  "integration": "bootstrap-r2 verifies this external delta digest and delegates complete original package/source validation to bootstrap.verify(original digest). Existing published launcher/workflow still reference the original entry and must not be dispatched as this delta. Later publication composition requires separate review.",
+  "security": "Readiness decryption requires local interactive stdin, pinned owner public identity, external metadata/commit/run/attempt/package/delta bindings, authenticated envelope and matching plaintext scope. Output is a fixed sanitized projection; no plaintext file, passphrase argument/environment or owner-key test fixture. Utility paths stay exact; root/mode/regular/symlink/ancestor/digest checks are retained or strengthened."
+}

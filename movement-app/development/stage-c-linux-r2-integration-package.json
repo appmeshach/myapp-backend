@@ -1,0 +1,32 @@
+{
+  "schema": "BELT_LINUX_R2_INTEGRATION_V1",
+  "preparationOnly": true,
+  "publicationAuthorized": false,
+  "runtimeAuthorized": false,
+  "approvedDiagnosticPackageSha256": "96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec",
+  "approvedOriginalBootstrapPackageSha256": "1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201",
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r2.sh",
+      "sha256": "b12f5161a61be99d6688afcbe8507e593360fb91762e741a87047988eb2b1891",
+      "bytes": 5662
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-r2.workflow.yml.review",
+      "sha256": "6f238b9bb04a09f5f6f33593aa575ca14c663cd07196db02a9c6d40927f87544",
+      "bytes": 5570
+    },
+    {
+      "path": "development/stage-c-linux-r2-integration.test.cjs",
+      "sha256": "8aebd4a24284a92bb34e6387c7ecbff75c7b87c08ec4b2c303629a25ad576840",
+      "bytes": 9082
+    }
+  ],
+  "entry": "development/stage-c-linux-bootstrap-r2.sh",
+  "workflowSource": "development/stage-c-linux-bootstrap-r2.workflow.yml.review",
+  "workflowDestination": ".github/workflows/stage-c-linux-bootstrap-r2.yml",
+  "input": "approved_integration_sha256",
+  "scope": "Pinned public acquisition, isolated private daemon/bridge, staging-only observations and encrypted readiness. No acceptance, claims, workload/database provisioning, SQL, deployment or owner decryption. Diagnostic core96deb405...38aec and all original source bytes are unchanged.",
+  "binding": "Externally supplied integration digest binds these three files; workflow verifies integration, approved diagnostic and original bootstrap hashes/source rows before launcher. Launcher repeats manifest chain before acquisition; R2 core verifies the approved diagnostic and original complete source/package chain. Evidence package binding stays the approved diagnostic digest, not this integration digest.",
+  "authority": "Source preparation only. Separate exact publication authorization and a later one-run readiness grant are required. Existing workflows and historical run/claims remain untouched."
+}
