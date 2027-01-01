@@ -1,0 +1,109 @@
+{
+  "schema": "BELT_LINUX_R5_INTEGRATION_V1",
+  "preparationOnly": true,
+  "publicationAuthorized": false,
+  "runtimeAuthorized": false,
+  "parents": [
+    {
+      "path": "development/stage-c-linux-daemon-fix-package.json",
+      "destination": "movement-app/development/stage-c-linux-daemon-fix-package.json",
+      "sha256": "0b9869cf49d507e71fd9cac6c7f696e6a45d8cb683e495d6aecc02612fec7809",
+      "bytes": 949,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r4-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r4-integration-package.json",
+      "sha256": "0b1406dc9bcec1c13fefae435ee8db0981557b99d12ad928216fdc47756f90cb",
+      "bytes": 2405,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-npm-config-package.json",
+      "destination": "movement-app/development/stage-c-linux-npm-config-package.json",
+      "sha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+      "bytes": 938,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r3-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r3-integration-package.json",
+      "sha256": "f4e278deabe40131607e409021828d6d0180b7d519ecbedbeb3ad51338a71aaa",
+      "bytes": 1974,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-ip-fix-package.json",
+      "destination": "movement-app/development/stage-c-linux-ip-fix-package.json",
+      "sha256": "6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18",
+      "bytes": 2265,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r2-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r2-integration-package.json",
+      "sha256": "487adc8c3dfb8748b2852db68c8e636c1bf8401fd4b371c26f6be57448c47f6e",
+      "bytes": 2091,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-hold-diagnostic-package.json",
+      "destination": "movement-app/development/stage-c-linux-hold-diagnostic-package.json",
+      "sha256": "96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec",
+      "bytes": 2736,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-package.json",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-package.json",
+      "sha256": "1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201",
+      "bytes": 8963,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-runtime-package.json",
+      "destination": "movement-app/development/stage-c-linux-runtime-package.json",
+      "sha256": "bb3ce14b670c48758f88507c63a0da4361db78e8399da8afaf43eb19dd699886",
+      "bytes": 7857,
+      "gitMode": "100644"
+    }
+  ],
+  "adapterAllowlist": {
+    "path": "development/stage-c-linux/source-allowlist.json",
+    "destination": "movement-app/development/stage-c-linux/source-allowlist.json",
+    "sha256": "1b12d4580ba3053a9b7813c84070423e17f3748c4c3c08873193ebd35280edbe",
+    "bytes": 34241,
+    "gitMode": "100644"
+  },
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r5.sh",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-r5.sh",
+      "sha256": "98931e1b057f6f8b59d3ecbb94f41b3bea0708e2aeb93bdd3068e990dadf5bc3",
+      "bytes": 7890,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-r5.workflow.yml.review",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-r5.workflow.yml.review",
+      "sha256": "f977da1beb299a06b53c0a966dd574390dc3de3655012a6728aadf37db3db5b0",
+      "bytes": 6099,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r5-integration.test.cjs",
+      "destination": "movement-app/development/stage-c-linux-r5-integration.test.cjs",
+      "sha256": "62f7a8b63bb9e4435796581ca5c801d7b53b79707b2d14b35b033b33164af89a",
+      "bytes": 19264,
+      "gitMode": "100644"
+    }
+  ],
+  "entry": "development/stage-c-linux-bootstrap-r5.sh",
+  "workflowSource": "development/stage-c-linux-bootstrap-r5.workflow.yml.review",
+  "workflowDestination": ".github/workflows/stage-c-linux-bootstrap-r5.yml",
+  "input": "approved_integration_sha256",
+  "sessionPackageSha256": "0b9869cf49d507e71fd9cac6c7f696e6a45d8cb683e495d6aecc02612fec7809",
+  "acquisitionPackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "evidencePackageSha256": "0b9869cf49d507e71fd9cac6c7f696e6a45d8cb683e495d6aecc02612fec7809",
+  "scope": "Staging-only prerequisite acquisition and exact encrypted readiness readback. R5 binds the session and confirmation. The unprivileged acquisition child uses the approved R4 package."
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "BELT_LINUX_DAEMON_FIX_V1",
+  "preparationOnly": true,
+  "runtimeAuthorized": false,
+  "publicationAuthorized": false,
+  "approvedR4IntegrationSha256": "0b1406dc9bcec1c13fefae435ee8db0981557b99d12ad928216fdc47756f90cb",
+  "approvedR4PackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r5.cjs",
+      "sha256": "1c0116f7efbf2666ac79c7f600c1af31f4d96a2cf74686858510c687f5fcc094",
+      "bytes": 44123
+    },
+    {
+      "path": "development/stage-c-linux-daemon-fix.test.cjs",
+      "sha256": "b56855dacbd8e9f1bbedd73fa14a3e9b4f88a0649ad145d83b94a369d869d3a3",
+      "bytes": 45349
+    }
+  ],
+  "scope": "Staging-only R5 bridge-address and sealed daemon-settlement diagnostic delta. Uses the approved R4 dependency acquisition and existing staging observer and encryption. Launcher and workflow integration require separate review."
+}
