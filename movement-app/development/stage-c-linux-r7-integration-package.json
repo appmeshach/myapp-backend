@@ -1,0 +1,177 @@
+{
+  "schema": "BELT_LINUX_R7_INTEGRATION_V1",
+  "preparationOnly": true,
+  "publicationAuthorized": false,
+  "runtimeAuthorized": false,
+  "repository": "appmeshach/myapp-backend",
+  "reviewBranch": "development/stage-c-linux",
+  "developmentBase": "122234df8e5a1685b20a6ad8cb25803eec5ff632",
+  "parents": [
+    {
+      "path": "development/stage-c-linux-r7-bootstrap-package.json",
+      "sha256": "bf5b9e62828b0312e12c7d19c37e000aa621fb1f507a814204aa163019169c6e",
+      "bytes": 1320,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-bootstrap-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r6-integration-package.json",
+      "sha256": "8aae2eb0b4a5e843811e3e63680181d9209a31a5d46cf7865fe25c1d6771727e",
+      "bytes": 6520,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r6-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r6-bootstrap-package.json",
+      "sha256": "ec7a857cd121f00d29cf6c24a9f7080f647b75411ce31694fe5062bc1d469641",
+      "bytes": 1068,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r6-bootstrap-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r5-integration-package.json",
+      "sha256": "87fdf4d16455fd04e4488b79006081aaac4929a3421fc78d5a564a1967b3a16d",
+      "bytes": 4810,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r5-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-daemon-fix-package.json",
+      "destination": "movement-app/development/stage-c-linux-daemon-fix-package.json",
+      "sha256": "0b9869cf49d507e71fd9cac6c7f696e6a45d8cb683e495d6aecc02612fec7809",
+      "bytes": 949,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r4-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r4-integration-package.json",
+      "sha256": "0b1406dc9bcec1c13fefae435ee8db0981557b99d12ad928216fdc47756f90cb",
+      "bytes": 2405,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-npm-config-package.json",
+      "destination": "movement-app/development/stage-c-linux-npm-config-package.json",
+      "sha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+      "bytes": 938,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r3-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r3-integration-package.json",
+      "sha256": "f4e278deabe40131607e409021828d6d0180b7d519ecbedbeb3ad51338a71aaa",
+      "bytes": 1974,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-ip-fix-package.json",
+      "destination": "movement-app/development/stage-c-linux-ip-fix-package.json",
+      "sha256": "6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18",
+      "bytes": 2265,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r2-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r2-integration-package.json",
+      "sha256": "487adc8c3dfb8748b2852db68c8e636c1bf8401fd4b371c26f6be57448c47f6e",
+      "bytes": 2091,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-hold-diagnostic-package.json",
+      "destination": "movement-app/development/stage-c-linux-hold-diagnostic-package.json",
+      "sha256": "96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec",
+      "bytes": 2736,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-package.json",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-package.json",
+      "sha256": "1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201",
+      "bytes": 8963,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-runtime-package.json",
+      "destination": "movement-app/development/stage-c-linux-runtime-package.json",
+      "sha256": "bb3ce14b670c48758f88507c63a0da4361db78e8399da8afaf43eb19dd699886",
+      "bytes": 7857,
+      "gitMode": "100644"
+    }
+  ],
+  "adapterAllowlist": {
+    "path": "development/stage-c-linux/source-allowlist.json",
+    "destination": "movement-app/development/stage-c-linux/source-allowlist.json",
+    "sha256": "1b12d4580ba3053a9b7813c84070423e17f3748c4c3c08873193ebd35280edbe",
+    "bytes": 34241,
+    "gitMode": "100644"
+  },
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r7.sh",
+      "sha256": "176a0170db976ef3ded02cb4fe27540870b337afe764eb186c9d6c2e7f7fd1f1",
+      "bytes": 8725,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-r7.sh"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-r7.workflow.yml.review",
+      "sha256": "0e582eb0055b8668222b113a3cd9d3ce475788c94368e5781d9531a858377b31",
+      "bytes": 6099,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-r7.workflow.yml.review"
+    }
+  ],
+  "ownerLocalFiles": [
+    {
+      "path": "development/stage-c-github-evidence-r7-local.cjs",
+      "sha256": "56294580c68ff6894a0bf84523528b7bf2bc9aeb8caf1cd7f5d5d854140f1aa3",
+      "bytes": 18363,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/Invoke-BeltStageCR7LocalEvidence.ps1",
+      "sha256": "696079b24c84936f12fdb0bb3c828da9dc1353b0ae46a534eb26fc342202bf13",
+      "bytes": 9053,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-github-evidence-r7-local.test.cjs",
+      "sha256": "b9d89034be7df14ba60687dc47dec506b8e41aff25e10e8ae0a461665d09c4dd",
+      "bytes": 14591,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-github-evidence-r7-local-command.test.ps1",
+      "sha256": "1406c95458bfd5838843ef3bab9846a97667cc30c628987074474a14434f713c",
+      "bytes": 19109,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-postgres-registry-subtype.patch",
+      "sha256": "124ee8982ae6879742c3df6703c323cb70b31c3ce6427499ee783a631b901bb8",
+      "bytes": 9372,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-postgres-registry-subtype.test.cjs",
+      "sha256": "06cfa8b124b714ed13c264882cfac76afdbb96fc5f41ca96a483016c2a8f4889",
+      "bytes": 17721,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r7-integration.test.cjs",
+      "sha256": "f4634ce56f10812d88a9270c9408cfbdf1e3936a3c0220cae3b73e226c911cd8",
+      "bytes": 12339,
+      "gitMode": "100644"
+    }
+  ],
+  "entry": "development/stage-c-linux-bootstrap-r7.sh",
+  "workflowSource": "development/stage-c-linux-bootstrap-r7.workflow.yml.review",
+  "workflowDestination": ".github/workflows/stage-c-linux-bootstrap-r7.yml",
+  "input": "approved_integration_sha256",
+  "sessionPackageSha256": "bf5b9e62828b0312e12c7d19c37e000aa621fb1f507a814204aa163019169c6e",
+  "acquisitionPackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "evidencePackageSha256": "bf5b9e62828b0312e12c7d19c37e000aa621fb1f507a814204aa163019169c6e",
+  "scope": "Staging-only first PostgreSQL pull subtype; R7 binds session and encrypted confirmation, R4 binds acquisition. Owner-local tools require an independently verified R7 receipt and remain local."
+}

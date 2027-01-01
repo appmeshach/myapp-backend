@@ -1,0 +1,37 @@
+{
+  "schema": "BELT_LINUX_R7_BOOTSTRAP_V1",
+  "preparationOnly": true,
+  "runtimeAuthorized": false,
+  "publicationAuthorized": false,
+  "r6PackageSha256": "ec7a857cd121f00d29cf6c24a9f7080f647b75411ce31694fe5062bc1d469641",
+  "r4IntegrationSha256": "0b1406dc9bcec1c13fefae435ee8db0981557b99d12ad928216fdc47756f90cb",
+  "acquisitionPackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r7.cjs",
+      "sha256": "50265dc037528d470ec29dc0b38682b42b44f0e4bb43caaa0960fe1366ff2d13",
+      "bytes": 49739,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-postgres-registry-subtype.cjs",
+      "sha256": "562ef821b0c605f83f137016a66a93f0214357ffe64dfebdd0253abec67ccb99",
+      "bytes": 5116,
+      "gitMode": "100644"
+    }
+  ],
+  "reviewFiles": [
+    {
+      "path": "development/stage-c-linux-postgres-registry-subtype.patch",
+      "sha256": "124ee8982ae6879742c3df6703c323cb70b31c3ce6427499ee783a631b901bb8",
+      "bytes": 9372,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-postgres-registry-subtype.test.cjs",
+      "sha256": "06cfa8b124b714ed13c264882cfac76afdbb96fc5f41ca96a483016c2a8f4889",
+      "bytes": 17721,
+      "gitMode": "100644"
+    }
+  ]
+}
