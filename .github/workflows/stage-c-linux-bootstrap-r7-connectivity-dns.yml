@@ -1,0 +1,115 @@
+# INERT connectivity diagnostic draft; separate owner authorization required.
+# Public dependency downloads precede a single approved TLS HEAD in the private daemon context.
+# No acceptance, claims, application/database containers, SQL or deployment.
+name: BELT R7 DNS-corrected PostgreSQL registry connectivity diagnostic
+on:
+  workflow_dispatch:
+    inputs:
+      approved_integration_sha256:
+        description: Independently reviewed connectivity integration package SHA-256
+        required: true
+        type: string
+      approved_commit:
+        description: Independently approved development commit
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: belt-stage-c-linux-staging
+  cancel-in-progress: false
+jobs:
+  staging:
+    if: github.repository == 'appmeshach/myapp-backend' && github.ref == 'refs/heads/development/stage-c-linux'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+        working-directory: movement-app
+    env:
+      APPROVED_INTEGRATION_SHA256: ${{ inputs.approved_integration_sha256 }}
+      APPROVED_CONNECTIVITY_COMMIT: ${{ inputs.approved_commit }}
+      APPROVED_BOOTSTRAP_SHA256: 76b03b794028038dbf1ad072273fa152c2100aebb1da3f957f1db6c139320cdd
+      RECIPIENT_PUBLIC_PEM: ${{ vars.BELT_STAGE_C_RECIPIENT_PUBLIC_PEM }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Acquire pins in isolation and observe the approved registry path
+        id: readiness
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          trap 'echo "BELT_LINUX_BOOTSTRAP=HOLD check=launcher_gate pricing_certified=no no_retry=yes"; exit 2' ERR
+          [[ "$APPROVED_INTEGRATION_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          integration=development/stage-c-linux-r7-connectivity-dns-integration-package.json
+          test "$(/usr/bin/git rev-parse HEAD)" = "$APPROVED_CONNECTIVITY_COMMIT"
+          launcher=development/stage-c-linux-bootstrap-r7-connectivity-dns.sh
+          test -f "$integration"
+          test ! -L "$integration"
+          test -f "$launcher"
+          test ! -L "$launcher"
+          printf '%s  %s\n' "$APPROVED_INTEGRATION_SHA256" "$integration" | /usr/bin/sha256sum --check --status
+          launcher_sha="$(/usr/bin/jq -er --arg path "$launcher" '.files | map(select(.path == $path)) | if length == 1 then .[0].sha256 else error("launcher_binding") end' "$integration" 2>/dev/null)"
+          [[ "$launcher_sha" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$launcher_sha" "$launcher" | /usr/bin/sha256sum --check --status
+          exec /usr/bin/env -u BASH_ENV -u ENV /usr/bin/bash --noprofile --norc "$launcher" "$APPROVED_INTEGRATION_SHA256"
+      - name: Upload exact encrypted readiness packet
+        id: sealed
+        if: always() && steps.readiness.outputs.bootstrap_ready == 'true'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: belt-stage-c-connectivity-dns-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/belt-stage-c-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/evidence/belt-stage-c-staging-${{ github.run_id }}-${{ github.run_attempt }}/evidence.sealed.json
+            ${{ runner.temp }}/belt-stage-c-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}/evidence/belt-stage-c-staging-${{ github.run_id }}-${{ github.run_attempt }}/integrity.json
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: false
+          include-hidden-files: false
+          compression-level: 0
+      - name: Download exact acknowledged readiness packet
+        id: downloaded
+        if: always() && steps.sealed.outcome == 'success' && steps.sealed.outputs.artifact-id != ''
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with:
+          artifact-ids: ${{ steps.sealed.outputs.artifact-id }}
+          path: ${{ runner.temp }}/belt-stage-c-bootstrap-download-${{ github.run_id }}-${{ github.run_attempt }}
+          digest-mismatch: error
+      - name: Confirm encrypted readiness exact readback
+        id: confirmed
+        if: always() && steps.downloaded.outcome == 'success'
+        env:
+          UPLOAD_OUTCOME: ${{ steps.sealed.outcome }}
+          ARTIFACT_ID: ${{ steps.sealed.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.sealed.outputs.artifact-digest }}
+          EXPECTED_METADATA_SHA256: ${{ steps.readiness.outputs.bootstrap_metadata_sha256 }}
+        run: |
+          set -euo pipefail
+          trap 'echo "BELT_LINUX_BOOTSTRAP=HOLD check=launcher_gate pricing_certified=no no_retry=yes"; exit 2' ERR
+          [[ "$APPROVED_INTEGRATION_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          integration=development/stage-c-linux-r7-connectivity-dns-integration-package.json
+          launcher=development/stage-c-linux-bootstrap-r7-connectivity-dns.sh
+          test -f "$integration"
+          test ! -L "$integration"
+          test -f "$launcher"
+          test ! -L "$launcher"
+          printf '%s  %s\n' "$APPROVED_INTEGRATION_SHA256" "$integration" | /usr/bin/sha256sum --check --status
+          launcher_sha="$(/usr/bin/jq -er --arg path "$launcher" '.files | map(select(.path == $path)) | if length == 1 then .[0].sha256 else error("launcher_binding") end' "$integration" 2>/dev/null)"
+          [[ "$launcher_sha" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$launcher_sha" "$launcher" | /usr/bin/sha256sum --check --status
+          exec /usr/bin/env -u BASH_ENV -u ENV /usr/bin/bash --noprofile --norc "$launcher" "$APPROVED_INTEGRATION_SHA256" confirm
+      - name: Final connectivity scope
+        if: always()
+        env:
+          BOOTSTRAP_EXIT_CODE: ${{ steps.readiness.outputs.bootstrap_exit_code }}
+          CONFIRM_OUTCOME: ${{ steps.confirmed.outcome }}
+        run: |
+          if [ "$BOOTSTRAP_EXIT_CODE" = 2 ] && [ "$CONFIRM_OUTCOME" = success ]; then
+            echo 'BELT_LINUX_CONNECTIVITY=PASS scope=encrypted_artifact_readback_only'
+          fi
+          echo 'BELT_LINUX_STAGING=HOLD scope=connectivity_diagnostic_only pricing_certified=no runtime_granted=no no_retry=yes'
+          exit 2

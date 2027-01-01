@@ -1,0 +1,44 @@
+{
+  "schema": "BELT_LINUX_R7_CONNECTIVITY_DNS_BOOTSTRAP_V1",
+  "preparationOnly": true,
+  "publicationAuthorized": false,
+  "runtimeAuthorized": false,
+  "scope": "connectivity_diagnostic_only",
+  "r7PackageSha256": "bf5b9e62828b0312e12c7d19c37e000aa621fb1f507a814204aa163019169c6e",
+  "acquisitionPackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "r4IntegrationSha256": "0b1406dc9bcec1c13fefae435ee8db0981557b99d12ad928216fdc47756f90cb",
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r7-connectivity-dns.cjs",
+      "sha256": "e2fbcd7cfa833226f7b3aa410170f545cde0de097b8066dcfd8ec18fc3930fda",
+      "bytes": 45630,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r7-registry-probe-dns.cjs",
+      "sha256": "c5306380d706164dc5bc8562db89c4c08049e6070fd28e699816c37761675061",
+      "bytes": 12827,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r7-resolver-mount.cjs",
+      "sha256": "0b9e8802e8809cd36f6efa3eefa1d71850f8f799c0ce049a5e08745f4dee89a3",
+      "bytes": 12588,
+      "gitMode": "100644"
+    }
+  ],
+  "reviewFiles": [
+    {
+      "path": "development/stage-c-linux-r7-resolver-mount.patch",
+      "sha256": "d9dad06c0d1f22a3778b4b326c73adc324ab0c68333f639831d01bb033eedae0",
+      "bytes": 9257,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r7-resolver-mount.test.cjs",
+      "sha256": "304a7158852f0f661af86fff089d74be81ea1cabfba6ad2192cd57f3385c45e6",
+      "bytes": 22207,
+      "gitMode": "100644"
+    }
+  ]
+}
