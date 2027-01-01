@@ -1,0 +1,21 @@
+{
+  "schema": "BELT_LINUX_NPM_CONFIG_FIX_V1",
+  "preparationOnly": true,
+  "runtimeAuthorized": false,
+  "publicationAuthorized": false,
+  "approvedR3IntegrationSha256": "f4e278deabe40131607e409021828d6d0180b7d519ecbedbeb3ad51338a71aaa",
+  "approvedR3IpFixSha256": "6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18",
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r4.cjs",
+      "sha256": "becbb5cf3bff950c78b1ad13bf91b781755bc6d7ea72aa1f55676cb3e81e6a20",
+      "bytes": 32869
+    },
+    {
+      "path": "development/stage-c-linux-npm-config.test.cjs",
+      "sha256": "f7b59fc74054249263a677187197363b7774d15109197d490f198ba70bbcf141",
+      "bytes": 16452
+    }
+  ],
+  "scope": "Versioned staging-only bootstrap delta for the shared npm user and global config path. Existing R3 package, ip utility, launcher and workflow stay pinned. Launcher and workflow integration require separate review."
+}

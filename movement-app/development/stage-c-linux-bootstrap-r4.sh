@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Preparation artifact. Execute only after separate review and one-run authority.
+# Pre-existing GitHub Ubuntu OS utilities are the bootstrap trust base.
+set -euo pipefail
+umask 077
+unset NODE_OPTIONS NODE_PATH NODE_EXTRA_CA_CERTS SSL_CERT_FILE SSL_CERT_DIR CURL_CA_BUNDLE
+unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+phase=host_context
+trap 'printf "BELT_LINUX_BOOTSTRAP=HOLD check=%s pricing_certified=no no_retry=yes\n" "$phase"; exit 2' ERR
+test "$#" -eq 1
+test "${GITHUB_ACTIONS:-}" = true
+test "${RUNNER_ENVIRONMENT:-}" = github-hosted
+test "${RUNNER_OS:-}" = Linux
+test "${RUNNER_ARCH:-}" = X64
+test "${GITHUB_REPOSITORY:-}" = appmeshach/myapp-backend
+test "${GITHUB_REF:-}" = refs/heads/development/stage-c-linux
+[[ "$1" =~ ^[a-f0-9]{64}$ ]]
+[[ "${GITHUB_RUN_ID:-}" =~ ^[1-9][0-9]{0,19}$ ]]
+[[ "${GITHUB_RUN_ATTEMPT:-}" =~ ^[1-9][0-9]{0,19}$ ]]
+test "$GITHUB_RUN_ATTEMPT" = 1
+test "$(/usr/bin/id -u)" -ne 0
+test -n "${RECIPIENT_PUBLIC_PEM:-}" && test -n "${GITHUB_OUTPUT:-}" && test -n "${GITHUB_PATH:-}"
+pem_sha="$(printf '%s' "$RECIPIENT_PUBLIC_PEM" | /usr/bin/sha256sum)"
+test "${pem_sha%% *}" = 96f2634454391cfe0ebcaf7f8410620fb1a502c5f04410ef4cefed3ec5990d59
+test "$(/usr/bin/realpath "$RUNNER_TEMP")" = "$RUNNER_TEMP"
+at="$RUNNER_TEMP"
+while :; do test ! -L "$at"; test "$(/usr/bin/realpath "$at")" = "$at"; test "$at" != / || break; at="${at%/*}"; test -n "$at" || at=/; done
+phase=external_package
+integration_sha="$1"
+# Verify the complete reviewed source chain before acquisition.
+verify_package() {
+  printf '%s  %s\n' "$1" "$2" | /usr/bin/sha256sum --check --status || return 2
+  /usr/bin/jq -er '.files[] | "\(.sha256)  \(.path)"' "$2" | /usr/bin/sha256sum --check --status || return 2
+}
+r4_sha=42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08
+r3_integration_sha=f4e278deabe40131607e409021828d6d0180b7d519ecbedbeb3ad51338a71aaa
+r3_sha=6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18
+r2_integration_sha=487adc8c3dfb8748b2852db68c8e636c1bf8401fd4b371c26f6be57448c47f6e
+diagnostic_sha=96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec
+original_sha=1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201
+runtime_sha=bb3ce14b670c48758f88507c63a0da4361db78e8399da8afaf43eb19dd699886
+test "${APPROVED_BOOTSTRAP_SHA256:-}" = "$r4_sha"
+verify_package "$integration_sha" development/stage-c-linux-r4-integration-package.json
+verify_package "$r4_sha" development/stage-c-linux-npm-config-package.json
+verify_package "$r3_integration_sha" development/stage-c-linux-r3-integration-package.json
+verify_package "$r3_sha" development/stage-c-linux-ip-fix-package.json
+verify_package "$r2_integration_sha" development/stage-c-linux-r2-integration-package.json
+verify_package "$diagnostic_sha" development/stage-c-linux-hold-diagnostic-package.json
+verify_package "$original_sha" development/stage-c-linux-bootstrap-package.json
+verify_package "$runtime_sha" development/stage-c-linux-runtime-package.json
+/usr/bin/cmp -s development/stage-c-linux-bootstrap-r4.workflow.yml.review ../.github/workflows/stage-c-linux-bootstrap-r4.yml
+phase=resource_ram
+ram_mib="$(/usr/bin/awk '/^MemAvailable:/ {print int($2/1024)}' /proc/meminfo)"
+printf 'BELT_BOOTSTRAP_RESOURCE ram_mib=%s required_mib=2368\n' "$ram_mib"
+test "$ram_mib" -ge 2368
+phase=resource_disk
+disk_kib="$(/usr/bin/df --output=avail -k "$RUNNER_TEMP" | /usr/bin/tail -n 1)"
+printf 'BELT_BOOTSTRAP_RESOURCE disk_kib=%s required_kib=10485760\n' "$disk_kib"
+test "$disk_kib" -ge 10485760
+phase=fresh_workspace
+work="$RUNNER_TEMP/belt-stage-c-bootstrap-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+/usr/bin/mkdir -m 700 "$work"
+/usr/bin/mkdir -m 700 "$work/node" "$work/home" "$work/docker-client"
+# No retry, authorization header, cookie jar, arbitrary origin or shell expansion
+# of downloaded metadata. noclobber prevents following an existing file/link.
+set -o noclobber
+phase=node_archive_download
+/usr/bin/timeout --kill-after=3s 125s /usr/bin/curl --disable --proto '=https' --tlsv1.2 --fail --silent --max-time 120 --max-filesize 56127068 \
+  https://nodejs.org/dist/v24.13.1/node-v24.13.1-linux-x64.tar.gz > "$work/node.tar.gz"
+/usr/bin/timeout --kill-after=3s 30s /usr/bin/curl --disable --proto '=https' --tlsv1.2 --fail --silent --max-time 25 --max-filesize 65536 \
+  https://nodejs.org/dist/v24.13.1/SHASUMS256.txt > "$work/node-checksums.txt"
+archive_sha=7ad28fb172a9ab0593f86c1a39e5c268d0d8fc3d6cb0167f455b5655a7a6e2fd
+phase=node_archive_checksum
+printf '%s  %s\n' "$archive_sha" "$work/node.tar.gz" | /usr/bin/sha256sum --check --status
+test "$(/usr/bin/awk '$2 == "node-v24.13.1-linux-x64.tar.gz" && $1 == "7ad28fb172a9ab0593f86c1a39e5c268d0d8fc3d6cb0167f455b5655a7a6e2fd" {n++} END {print n+0}' "$work/node-checksums.txt")" -eq 1
+member_sha="$(/usr/bin/timeout --kill-after=3s 30s /usr/bin/tar --extract --gzip --to-stdout --file "$work/node.tar.gz" node-v24.13.1-linux-x64/bin/node | /usr/bin/sha256sum)"
+test "${member_sha%% *}" = d95de52ccb76fb2c5775bf176f29f3025e4b19352c092aad51ce5d930717359f
+phase=node_extraction
+/usr/bin/timeout --kill-after=3s 45s /usr/bin/tar --extract --gzip --file "$work/node.tar.gz" --directory "$work/node" --no-same-owner --no-same-permissions
+node="$work/node/node-v24.13.1-linux-x64/bin/node"
+test -f "$node" && test ! -L "$node"
+test "$(/usr/bin/realpath "$node")" = "$node"
+printf '%s  %s\n' d95de52ccb76fb2c5775bf176f29f3025e4b19352c092aad51ce5d930717359f "$node" | /usr/bin/sha256sum --check --status
+printf '%s\n' "$(/usr/bin/dirname "$node")" >> "$GITHUB_PATH"
+phase=namespace_session
+parent_mnt="$(/usr/bin/readlink /proc/self/ns/mnt)"
+parent_pid="$(/usr/bin/readlink /proc/self/ns/pid)"
+# namespace init termination kills its descendants. No stock daemon is stopped,
+# no global binary/config/data root is replaced and no host volume is copied.
+/usr/bin/timeout --kill-after=30s 2400s /usr/bin/sudo -n /usr/bin/unshare --mount --pid --fork --mount-proc --kill-child=KILL \
+  /usr/bin/env -i PATH="$(/usr/bin/dirname "$node"):/usr/bin:/bin" LANG=C.UTF-8 \
+  HOME="$work/home" GITHUB_ACTIONS=true RUNNER_ENVIRONMENT=github-hosted RUNNER_OS=Linux RUNNER_ARCH=X64 \
+  GITHUB_REPOSITORY="$GITHUB_REPOSITORY" GITHUB_REF="$GITHUB_REF" GITHUB_SHA="$GITHUB_SHA" \
+  GITHUB_RUN_ID="$GITHUB_RUN_ID" GITHUB_RUN_ATTEMPT="$GITHUB_RUN_ATTEMPT" RUNNER_TEMP="$RUNNER_TEMP" \
+  GITHUB_OUTPUT="$GITHUB_OUTPUT" RECIPIENT_PUBLIC_PEM="$RECIPIENT_PUBLIC_PEM" APPROVED_BOOTSTRAP_SHA256="$r4_sha" \
+  BELT_RUNNER_UID="$(/usr/bin/id -u)" BELT_RUNNER_GID="$(/usr/bin/id -g)" \
+  BELT_PARENT_MNT_NS="$parent_mnt" BELT_PARENT_PID_NS="$parent_pid" \
+  "$node" development/stage-c-linux-bootstrap-r4.cjs session "$r4_sha"

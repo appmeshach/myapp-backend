@@ -1,0 +1,59 @@
+{
+  "schema": "BELT_LINUX_R4_INTEGRATION_V1",
+  "preparationOnly": true,
+  "publicationAuthorized": false,
+  "runtimeAuthorized": false,
+  "parents": [
+    {
+      "path": "development/stage-c-linux-npm-config-package.json",
+      "sha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08"
+    },
+    {
+      "path": "development/stage-c-linux-r3-integration-package.json",
+      "sha256": "f4e278deabe40131607e409021828d6d0180b7d519ecbedbeb3ad51338a71aaa"
+    },
+    {
+      "path": "development/stage-c-linux-ip-fix-package.json",
+      "sha256": "6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18"
+    },
+    {
+      "path": "development/stage-c-linux-r2-integration-package.json",
+      "sha256": "487adc8c3dfb8748b2852db68c8e636c1bf8401fd4b371c26f6be57448c47f6e"
+    },
+    {
+      "path": "development/stage-c-linux-hold-diagnostic-package.json",
+      "sha256": "96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-package.json",
+      "sha256": "1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201"
+    },
+    {
+      "path": "development/stage-c-linux-runtime-package.json",
+      "sha256": "bb3ce14b670c48758f88507c63a0da4361db78e8399da8afaf43eb19dd699886"
+    }
+  ],
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r4.sh",
+      "sha256": "1803f7eaa45d80ea584a91d3ff2972ab146502f833cd55893991b63d43f86b13",
+      "bytes": 6705
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-r4.workflow.yml.review",
+      "sha256": "9bc1f63fcf2c5bfd22eadc01d54eab9a0b94e804e4ed07639a3df80569bfbda6",
+      "bytes": 7138
+    },
+    {
+      "path": "development/stage-c-linux-r4-integration.test.cjs",
+      "sha256": "8274a852830be9ec652e68a719f04fda1318c7ebb40671fd1db40652a2033b4c",
+      "bytes": 16284
+    }
+  ],
+  "entry": "development/stage-c-linux-bootstrap-r4.sh",
+  "workflowSource": "development/stage-c-linux-bootstrap-r4.workflow.yml.review",
+  "workflowDestination": ".github/workflows/stage-c-linux-bootstrap-r4.yml",
+  "input": "approved_integration_sha256",
+  "evidencePackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "scope": "Staging-only prerequisite acquisition and exact encrypted readiness readback. Session, acquisition and confirmation use the same pinned R4 bootstrap package digest."
+}
