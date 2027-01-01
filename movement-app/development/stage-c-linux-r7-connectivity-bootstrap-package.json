@@ -1,0 +1,38 @@
+{
+  "schema": "BELT_LINUX_R7_CONNECTIVITY_BOOTSTRAP_V1",
+  "preparationOnly": true,
+  "publicationAuthorized": false,
+  "runtimeAuthorized": false,
+  "scope": "connectivity_diagnostic_only",
+  "r7PackageSha256": "bf5b9e62828b0312e12c7d19c37e000aa621fb1f507a814204aa163019169c6e",
+  "acquisitionPackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "r4IntegrationSha256": "0b1406dc9bcec1c13fefae435ee8db0981557b99d12ad928216fdc47756f90cb",
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r7-connectivity.cjs",
+      "sha256": "4561d7f6c507a33da6f789c37d26090c41572165feba6205efe0b86ba544134f",
+      "bytes": 44321,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r7-registry-probe.cjs",
+      "sha256": "9a8611d5d0351b528c05a779cf9ce4729d77ed9c4ff1419898406e5a9e006ea7",
+      "bytes": 12226,
+      "gitMode": "100644"
+    }
+  ],
+  "reviewFiles": [
+    {
+      "path": "development/stage-c-linux-r7-registry-probe.patch",
+      "sha256": "dec19ff5366c4d58f6ec978e622d0442379e51fdbe65617b44bc9ced3188d33a",
+      "bytes": 8218,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r7-registry-probe.test.cjs",
+      "sha256": "1d3ef10f22f093a59df0be07303a13f845daea9122662d3710ecf5070c3d91e1",
+      "bytes": 22816,
+      "gitMode": "100644"
+    }
+  ]
+}
