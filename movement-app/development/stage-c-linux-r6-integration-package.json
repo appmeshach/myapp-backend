@@ -1,0 +1,152 @@
+{
+  "schema": "BELT_LINUX_R6_INTEGRATION_V1",
+  "preparationOnly": true,
+  "publicationAuthorized": false,
+  "runtimeAuthorized": false,
+  "repository": "appmeshach/myapp-backend",
+  "reviewBranch": "development/stage-c-linux",
+  "developmentBase": "9a9b9c4e33d165f80c87f792482e4d737fd7d938",
+  "parents": [
+    {
+      "path": "development/stage-c-linux-r6-bootstrap-package.json",
+      "sha256": "ec7a857cd121f00d29cf6c24a9f7080f647b75411ce31694fe5062bc1d469641",
+      "bytes": 1068,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r6-bootstrap-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r5-integration-package.json",
+      "sha256": "87fdf4d16455fd04e4488b79006081aaac4929a3421fc78d5a564a1967b3a16d",
+      "bytes": 4810,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r5-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-daemon-fix-package.json",
+      "destination": "movement-app/development/stage-c-linux-daemon-fix-package.json",
+      "sha256": "0b9869cf49d507e71fd9cac6c7f696e6a45d8cb683e495d6aecc02612fec7809",
+      "bytes": 949,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r4-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r4-integration-package.json",
+      "sha256": "0b1406dc9bcec1c13fefae435ee8db0981557b99d12ad928216fdc47756f90cb",
+      "bytes": 2405,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-npm-config-package.json",
+      "destination": "movement-app/development/stage-c-linux-npm-config-package.json",
+      "sha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+      "bytes": 938,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r3-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r3-integration-package.json",
+      "sha256": "f4e278deabe40131607e409021828d6d0180b7d519ecbedbeb3ad51338a71aaa",
+      "bytes": 1974,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-ip-fix-package.json",
+      "destination": "movement-app/development/stage-c-linux-ip-fix-package.json",
+      "sha256": "6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18",
+      "bytes": 2265,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r2-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r2-integration-package.json",
+      "sha256": "487adc8c3dfb8748b2852db68c8e636c1bf8401fd4b371c26f6be57448c47f6e",
+      "bytes": 2091,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-hold-diagnostic-package.json",
+      "destination": "movement-app/development/stage-c-linux-hold-diagnostic-package.json",
+      "sha256": "96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec",
+      "bytes": 2736,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-package.json",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-package.json",
+      "sha256": "1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201",
+      "bytes": 8963,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-runtime-package.json",
+      "destination": "movement-app/development/stage-c-linux-runtime-package.json",
+      "sha256": "bb3ce14b670c48758f88507c63a0da4361db78e8399da8afaf43eb19dd699886",
+      "bytes": 7857,
+      "gitMode": "100644"
+    }
+  ],
+  "adapterAllowlist": {
+    "path": "development/stage-c-linux/source-allowlist.json",
+    "destination": "movement-app/development/stage-c-linux/source-allowlist.json",
+    "sha256": "1b12d4580ba3053a9b7813c84070423e17f3748c4c3c08873193ebd35280edbe",
+    "bytes": 34241,
+    "gitMode": "100644"
+  },
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r6.sh",
+      "sha256": "efb2e941dc7d5ec1f39c39d6d63eb652d46daba2840189c359d65af97241ec3d",
+      "bytes": 8160,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-r6.sh"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-r6.workflow.yml.review",
+      "sha256": "73fd9bd0f306c193c079bbadf3ec02eba0c6e8869622a8dbb984ecbfd86028c7",
+      "bytes": 6099,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-r6.workflow.yml.review"
+    },
+    {
+      "path": "development/stage-c-linux-r6-integration.test.cjs",
+      "sha256": "6cf938d02c9f42f7d73d0d188b598f8cf342e14eb6d5739e5ad3b65b1e23476d",
+      "bytes": 21333,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r6-integration.test.cjs"
+    }
+  ],
+  "ownerLocalFiles": [
+    {
+      "path": "development/stage-c-github-evidence-r6-local.cjs",
+      "sha256": "82c058fa62c97e793aeba127d35a7ba4fde4f8bd2a55ccb4338f6ebfc3742c51",
+      "bytes": 17646,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/Invoke-BeltStageCR6LocalEvidence.ps1",
+      "sha256": "87b17ddc77c56957c5c35235f5540391806d6faee4bac6284c265598f7b2e41f",
+      "bytes": 9053,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-github-evidence-r6-local.test.cjs",
+      "sha256": "4c88867bc687d9c1d08df000020642418bf1fdb4d60c28559a4feeaffc7ffb03",
+      "bytes": 12958,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-github-evidence-r6-local-command.test.ps1",
+      "sha256": "2b75775f12d4435194398e42bb2932c26965758c910673fd6a6bac524920d472",
+      "bytes": 14309,
+      "gitMode": "100644"
+    }
+  ],
+  "entry": "development/stage-c-linux-bootstrap-r6.sh",
+  "workflowSource": "development/stage-c-linux-bootstrap-r6.workflow.yml.review",
+  "workflowDestination": ".github/workflows/stage-c-linux-bootstrap-r6.yml",
+  "input": "approved_integration_sha256",
+  "sessionPackageSha256": "ec7a857cd121f00d29cf6c24a9f7080f647b75411ce31694fe5062bc1d469641",
+  "acquisitionPackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "evidencePackageSha256": "ec7a857cd121f00d29cf6c24a9f7080f647b75411ce31694fe5062bc1d469641",
+  "scope": "Staging-only image diagnostics and exact encrypted readiness readback; R6 binds session and confirmation, R4 binds unprivileged acquisition. Owner-local tools require a separately verified run receipt and remain outside public publication."
+}

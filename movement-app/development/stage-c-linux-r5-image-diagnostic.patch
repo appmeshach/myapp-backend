@@ -1,0 +1,109 @@
+diff --git a/development/stage-c-linux-bootstrap-r5.cjs b/development/stage-c-linux-bootstrap-r5.cjs
+--- a/development/stage-c-linux-bootstrap-r5.cjs
++++ b/development/stage-c-linux-bootstrap-r5.cjs
+@@ -23,6 +23,48 @@ const approvedIpDigests = require('./stage-c-linux-ip-fix-package.json').package
+ const daemonFile = '/usr/bin/dockerd';
+ const signals = new Set(Object.keys(require('node:os').constants.signals));
+ const diagnosticLimit = 8192;
++const imageOrder = ['database', 'storageInitializer', 'authInitializer', 'auth', 'postgrest', 'edge'];
++const registryEndpoint = String.raw`https://(?:public\.ecr\.aws|ghcr\.io)(?:/[^"'\s]*)?`;
++const registryStatus = String.raw`[45]\d{2}(?: [^\r\n]+)?`;
++const registryRequest = new RegExp(String.raw`^(?:get|head|post) "${registryEndpoint}": (.+)$`, 'i');
++const registryStatusFailure = new RegExp(
++  String.raw`^unexpected status from (?:get|head|post) request to ${registryEndpoint}: ${registryStatus}$`, 'i',
++);
++const registryHttpFailure = new RegExp(String.raw`^(?:unexpected (?:HTTP )?status(?: code)?:? )?${registryStatus}$`, 'i');
++const registryProtocolFailure = /^(?:manifest unknown(?:: (?:manifest unknown|requested image not found))?|blob unknown(?:: blob unknown)?|toomanyrequests: .+)$/i;
++
++function matchesRegistryFailure(line) {
++  const error = line.replace(/^(?:error response from daemon: )?(?:failed to pull and unpack image "[^"\s]+": )?(?:failed to resolve reference "[^"\s]+": )?(?:failed to do request: )?/i, '');
++  if (registryProtocolFailure.test(error) || registryStatusFailure.test(error)) return true;
++  const request = registryRequest.exec(error);
++  if (!request) return false;
++  const reason = request[1];
++  return registryHttpFailure.test(reason) ||
++    /^(?:dial (?:tcp|udp)|(?:read|write) tcp)\b.*: (?:no such host|i\/o timeout|connection refused|connection reset by peer|network is unreachable|no route to host|broken pipe|server misbehaving)$/i.test(reason) ||
++    /^(?:(?:net\/http: )?TLS handshake timeout|context deadline exceeded|(?:unexpected )?EOF|(?:tls: failed to verify certificate: )?x509: .+)$/i.test(reason);
++}
++
++const imageFailurePatterns = {
++  cli_syntax: /^(?:docker: )?(?:unknown (?:flag|shorthand flag):|invalid reference format\b|(?:'docker pull'|docker pull) requires exactly)/im,
++  private_socket: /(?:\bcannot connect to the docker daemon at unix:\/\/\/(?:var\/)?run\/docker\.sock(?=[:\s.]|$)|\bdial unix \/(?:var\/)?run\/docker\.sock:)/i,
++  credential_helper: /^error getting credentials(?=[\s:-])/im,
++  platform: /\b(?:no matching manifest for linux\/amd64|no match for platform in manifest)\b/i,
++  digest: /\b(?:unexpected (?:commit )?digest|(?:digest|checksum) mismatch|failed to verify (?:the )?digest)\b/i,
++  registry: { test: matchesRegistryFailure },
++};
++
++function imageFailure(image, completedPulls, stderr) {
++  const tail = stderr.subarray(Math.max(0, stderr.length - diagnosticLimit)).toString('utf8');
++  const firstNewline = tail.indexOf('\n');
++  const text = stderr.length <= diagnosticLimit ? tail : firstNewline < 0 ? '' : tail.slice(firstNewline + 1);
++  const lines = text.trimEnd().split(/\r\n|[\r\n\u2028\u2029]/);
++  // Registry-shaped lines can make the evidence ambiguous without establishing attribution.
++  const categories = Object.entries(imageFailurePatterns).filter(([category, signature]) =>
++    category === 'registry' ? lines.some(line => signature.test(line)) : signature.test(text));
++  const category = categories.length === 1 ? categories[0][0] : 'unknown';
++  const completeRecord = stderr.length <= diagnosticLimit && lines.length === 1;
++  return { image, completedPulls, category: category === 'registry' && !completeRecord ? 'unknown' : category };
++}
+ const acquisitionAssertions = new Set([
+   'bootstrap_gate', 'bootstrap_environment_digest', 'npm_config_package_digest', 'resource_admission',
+   'publisher_checksum', 'archive_digest', 'node_archive', 'node_bundle_member', 'tool_inventory',
+@@ -477,7 +519,18 @@ function verifyReport(report, admittedUtilities) {
+       (diagnostic.childAssertion === null ||
+         (phase === phaseOrder[0] && acquisitionAssertions.has(diagnostic.childAssertion))));
+     requireState(Object.keys(diagnostic).every(key =>
+-      ['phase', 'assertion', 'category', 'nativeExit', 'elapsedMs', 'childAssertion', 'utility', 'resources'].includes(key)));
++      ['phase', 'assertion', 'category', 'nativeExit', 'elapsedMs', 'childAssertion', 'utility', 'resources', 'imagePull'].includes(key)));
++    if (phase === 'six_image_acquisition' && diagnostic.assertion === 'native_result') {
++      const image = diagnostic.imagePull;
++      requireState(['operation', 'cancelled'].includes(diagnostic.category) && count(diagnostic.elapsedMs) &&
++        exactFields(image, ['image', 'completedPulls', 'category']) &&
++        count(image.completedPulls) && image.completedPulls < imageOrder.length &&
++        image.image === imageOrder[image.completedPulls] &&
++        typeof image.category === 'string' &&
++        (Object.hasOwn(imageFailurePatterns, image.category) || image.category === 'unknown'));
++    } else {
++      requireState(diagnostic.imagePull === undefined);
++    }
+     requireState(!daemonAssertions.includes(diagnostic.assertion) || phase === 'private_daemon');
+     requireState(diagnostic.assertion !== 'staging_hold' || phase === 'read_only_observer');
+     requireState(diagnostic.assertion === 'native_result' ||
+@@ -633,7 +686,7 @@ async function session(env, approved, signal) {
+     pricingCertified: false, runtimeGranted: false, status: 'HOLD', checks: [],
+     assertion: null, stagingExit: 2,
+   };
+-  const invoke = async (file, args, timeoutMs = 15000, independent = false, childEnv = safeEnv) => {
++  const invoke = async (file, args, timeoutMs = 15000, independent = false, childEnv = safeEnv, pull) => {
+     const executable = r4.hostExecutable(file, helpers);
+     let result;
+     try {
+@@ -653,6 +706,7 @@ async function session(env, approved, signal) {
+       throw Object.assign(Error('native_result'), {
+         assertion: 'native_result', nativeExit: result.exitCode, elapsedMs: result.elapsedMs,
+         childAssertion: acquisitionAssertions.has(child?.[1]) ? child[1] : null,
++        imagePull: pull ? imageFailure(pull.image, pull.completedPulls, result.stderr) : undefined,
+       });
+     }
+     if (independent && file === ipFile) check(result.stderr.length === 0, 'bridge_cleanup_stderr');
+@@ -706,9 +760,9 @@ async function session(env, approved, signal) {
+       await verifyBridge(invoke, bridge.owned);
+     });
+     await step('six_image_acquisition', async () => {
+-      for (const image of r4.commandPlan(p, pins).images) {
++      for (const [completedPulls, image] of r4.commandPlan(p, pins).images.entries()) {
+         r4.resource(p.work);
+-        await invoke(image.file, image.args, image.timeoutMs);
++        await invoke(image.file, image.args, image.timeoutMs, false, safeEnv, { image: image.name, completedPulls });
+       }
+       report.imageCount = 6;
+     });
+@@ -731,6 +785,7 @@ async function session(env, approved, signal) {
+       elapsedMs: Number.isFinite(error.elapsedMs) ? error.elapsedMs : null,
+       childAssertion: error.childAssertion ?? null,
+     };
++    if (error.imagePull !== undefined) report.diagnostic.imagePull = error.imagePull;
+     r4.hostDiagnostics.attachUtility(report.diagnostic, error);
+     if (error.resources) {
+       report.diagnostic.resources = { requiredMiB: 2368, observedMiB: error.resources.availableMiB,

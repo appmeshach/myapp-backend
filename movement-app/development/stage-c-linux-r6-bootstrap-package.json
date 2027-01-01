@@ -1,0 +1,29 @@
+{
+  "schema": "BELT_LINUX_R6_BOOTSTRAP_V1",
+  "preparationOnly": true,
+  "runtimeAuthorized": false,
+  "publicationAuthorized": false,
+  "r5PackageSha256": "0b9869cf49d507e71fd9cac6c7f696e6a45d8cb683e495d6aecc02612fec7809",
+  "r4IntegrationSha256": "0b1406dc9bcec1c13fefae435ee8db0981557b99d12ad928216fdc47756f90cb",
+  "acquisitionPackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r6.cjs",
+      "sha256": "34d72198c83d128ea2865b888706037368f0d568eec5a4e00ea4ba1ca6adbd90",
+      "bytes": 48250,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r5-image-diagnostic.patch",
+      "sha256": "2fbb5cf03ec9a715d9ed14cf5d5fbd99808cea130d38cdd48c0663ac51656338",
+      "bytes": 7528,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r5-image-diagnostic.test.cjs",
+      "sha256": "a745ee75bee105bb84e3d677bbcab1b4a8f59bf2112673b83a63030788d86ccf",
+      "bytes": 20053,
+      "gitMode": "100644"
+    }
+  ]
+}
