@@ -1,0 +1,219 @@
+{
+  "schema": "BELT_LINUX_R7_CONNECTIVITY_RETAINED_RESOLVER_INTEGRATION_V1",
+  "preparationOnly": true,
+  "publicationAuthorized": false,
+  "runtimeAuthorized": false,
+  "repository": "appmeshach/myapp-backend",
+  "reviewBranch": "development/stage-c-linux",
+  "developmentBase": "c2b190a9e858d6c3c2dc4e98cb864d18a223e9e3",
+  "parents": [
+    {
+      "path": "development/stage-c-linux-r7-connectivity-resolver-recheck-integration-package.json",
+      "sha256": "528bc4be8ba3843a27302ae5310207ec0a05cd77f66afffbdc07222f891a0466",
+      "bytes": 9344,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-connectivity-resolver-recheck-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r7-connectivity-resolver-recheck-bootstrap-package.json",
+      "sha256": "b85866a2c56320d6f891903652ad4ec21875473d3a3304f56c43dba5e6502a63",
+      "bytes": 1194,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-connectivity-resolver-recheck-bootstrap-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r7-connectivity-resolver-diagnostic-integration-package.json",
+      "sha256": "c6a8757659d05a7e6d24aa9e9119aa9fd0172b088e952c04ac1bf4fb8e565748",
+      "bytes": 9095,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-connectivity-resolver-diagnostic-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r7-connectivity-resolver-diagnostic-bootstrap-package.json",
+      "sha256": "9c9ceafa37e26e899260ed72160d5e888063abfcd7581cb7e491a095f276ea67",
+      "bytes": 1660,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-connectivity-resolver-diagnostic-bootstrap-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r7-connectivity-dns-integration-package.json",
+      "sha256": "29ab332920714d2cd5d618f255896b2689f5d0bee333113ecf9d933d4577695b",
+      "bytes": 8783,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-connectivity-dns-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r7-connectivity-dns-bootstrap-package.json",
+      "sha256": "76b03b794028038dbf1ad072273fa152c2100aebb1da3f957f1db6c139320cdd",
+      "bytes": 1588,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-connectivity-dns-bootstrap-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r7-connectivity-integration-package.json",
+      "sha256": "ecd410e75cfd4b3ef1b2eb42cfde6e7337ccdbd5b20f421da5bb67a0cd7b4263",
+      "bytes": 7845,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-connectivity-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r7-connectivity-bootstrap-package.json",
+      "sha256": "fec5574c3157780ab3b8b66e824f7fa7cd8ebafbe8ae163351c5cd1b3f330362",
+      "bytes": 1366,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-connectivity-bootstrap-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r7-integration-package.json",
+      "sha256": "6f3b5a3fbe67a36ab925a0e2b5f0a156c560c3735925cb621c90dad0ed3dc1ff",
+      "bytes": 7435,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r7-bootstrap-package.json",
+      "sha256": "bf5b9e62828b0312e12c7d19c37e000aa621fb1f507a814204aa163019169c6e",
+      "bytes": 1320,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r7-bootstrap-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r6-integration-package.json",
+      "sha256": "8aae2eb0b4a5e843811e3e63680181d9209a31a5d46cf7865fe25c1d6771727e",
+      "bytes": 6520,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r6-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r6-bootstrap-package.json",
+      "sha256": "ec7a857cd121f00d29cf6c24a9f7080f647b75411ce31694fe5062bc1d469641",
+      "bytes": 1068,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r6-bootstrap-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-r5-integration-package.json",
+      "sha256": "87fdf4d16455fd04e4488b79006081aaac4929a3421fc78d5a564a1967b3a16d",
+      "bytes": 4810,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-r5-integration-package.json"
+    },
+    {
+      "path": "development/stage-c-linux-daemon-fix-package.json",
+      "destination": "movement-app/development/stage-c-linux-daemon-fix-package.json",
+      "sha256": "0b9869cf49d507e71fd9cac6c7f696e6a45d8cb683e495d6aecc02612fec7809",
+      "bytes": 949,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r4-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r4-integration-package.json",
+      "sha256": "0b1406dc9bcec1c13fefae435ee8db0981557b99d12ad928216fdc47756f90cb",
+      "bytes": 2405,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-npm-config-package.json",
+      "destination": "movement-app/development/stage-c-linux-npm-config-package.json",
+      "sha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+      "bytes": 938,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r3-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r3-integration-package.json",
+      "sha256": "f4e278deabe40131607e409021828d6d0180b7d519ecbedbeb3ad51338a71aaa",
+      "bytes": 1974,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-ip-fix-package.json",
+      "destination": "movement-app/development/stage-c-linux-ip-fix-package.json",
+      "sha256": "6ad93d9265714a6966890c17298370e8b9168e275450c0549eda2df3b8f0ad18",
+      "bytes": 2265,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r2-integration-package.json",
+      "destination": "movement-app/development/stage-c-linux-r2-integration-package.json",
+      "sha256": "487adc8c3dfb8748b2852db68c8e636c1bf8401fd4b371c26f6be57448c47f6e",
+      "bytes": 2091,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-hold-diagnostic-package.json",
+      "destination": "movement-app/development/stage-c-linux-hold-diagnostic-package.json",
+      "sha256": "96deb405cf1afa0246d899b0bd22d03a98b949c8be760f3cc65888db23838aec",
+      "bytes": 2736,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-package.json",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-package.json",
+      "sha256": "1f7d047a1b8013ca19f0de3d1ba30fc4a267087ac99b61a33da0b280ffce6201",
+      "bytes": 8963,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-runtime-package.json",
+      "destination": "movement-app/development/stage-c-linux-runtime-package.json",
+      "sha256": "bb3ce14b670c48758f88507c63a0da4361db78e8399da8afaf43eb19dd699886",
+      "bytes": 7857,
+      "gitMode": "100644"
+    }
+  ],
+  "adapterAllowlist": {
+    "path": "development/stage-c-linux/source-allowlist.json",
+    "destination": "movement-app/development/stage-c-linux/source-allowlist.json",
+    "sha256": "1b12d4580ba3053a9b7813c84070423e17f3748c4c3c08873193ebd35280edbe",
+    "bytes": 34241,
+    "gitMode": "100644"
+  },
+  "files": [
+    {
+      "path": "development/stage-c-linux-bootstrap-r7-connectivity-retained-resolver.sh",
+      "sha256": "ebd65f9653987664bdb95ce233c049ddc00272e8eb728e0942f6f84fba1db2c8",
+      "bytes": 11342,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-r7-connectivity-retained-resolver.sh"
+    },
+    {
+      "path": "development/stage-c-linux-bootstrap-r7-connectivity-retained-resolver.workflow.yml.review",
+      "sha256": "273ab39bf3b540c0c9da544dc0d14c82c0efb295f0defc92c595190001f5d90a",
+      "bytes": 6383,
+      "gitMode": "100644",
+      "destination": "movement-app/development/stage-c-linux-bootstrap-r7-connectivity-retained-resolver.workflow.yml.review"
+    }
+  ],
+  "ownerLocalFiles": [
+    {
+      "path": "development/stage-c-github-evidence-r7-connectivity-retained-resolver-local.cjs",
+      "sha256": "0a223c63bc59c43f61f2a4d340be080553a177bd75372cf7d26817d9cd6f3d52",
+      "bytes": 24892,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/Invoke-BeltStageCR7RetainedResolverLocalEvidence.ps1",
+      "sha256": "e61f6c8d55f705b6b1efe133b5687121fac0dbfb2d2967a1e1d17baac69ffe57",
+      "bytes": 9278,
+      "gitMode": "100644"
+    },
+    {
+      "path": "development/stage-c-linux-r7-connectivity-retained-resolver.test.cjs",
+      "sha256": "9e39b5ee5c4d45fd5ed42761e3b111a43051a55f28e8523008470aa52cb908e6",
+      "bytes": 13122,
+      "gitMode": "100644"
+    }
+  ],
+  "entry": "development/stage-c-linux-bootstrap-r7-connectivity-retained-resolver.sh",
+  "workflowSource": "development/stage-c-linux-bootstrap-r7-connectivity-retained-resolver.workflow.yml.review",
+  "workflowDestination": ".github/workflows/stage-c-linux-bootstrap-r7-connectivity-retained-resolver.yml",
+  "inputs": [
+    "approved_integration_sha256",
+    "approved_commit"
+  ],
+  "sessionPackageSha256": "04f15a4fa536c9eee248907bb423cd961915c6d690b4a345204f42d30ef13e20",
+  "acquisitionPackageSha256": "42032b347484b54294d7cba160ded958856cc52879330c57d91fd4b7efbd1e08",
+  "evidencePackageSha256": "04f15a4fa536c9eee248907bb423cd961915c6d690b4a345204f42d30ef13e20",
+  "scope": "connectivity_diagnostic_only"
+}
